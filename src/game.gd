@@ -108,6 +108,9 @@ func press_special() -> void:
 	app.girl.follow(app.camera, null)
 	app.guy.release(Vector3.ZERO)
 	app.guy.reset()
+	for p in app.props.items:
+		if p.state == "held":
+			app.props.drop(p)
 	app.girl.visible = true
 	app.girl.point(true)
 	app.girl.mood("happy")

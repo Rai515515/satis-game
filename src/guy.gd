@@ -372,10 +372,11 @@ func pick(origin: Vector3, dir: Vector3) -> Dictionary:
 		var a: Vector3 = p[0] * Vector3(1, sy, 1)
 		var b: Vector3 = p[1] * Vector3(1, sy, 1)
 		var c := Geometry3D.get_closest_points_between_segments(origin, origin + dir * 20.0, a, b)
-		var miss: float = c[0].distance_to(c[1]) - z[4]
-		if miss > 0.045:
+		var off: float = c[0].distance_to(c[1])
+		if off > z[4] + 0.045:
 			continue
-		var score: float = origin.distance_to(c[0]) - z[4] + maxf(0.0, miss) * 8.0
+		# the part you are most "on" wins; nearer parts win ties
+		var score: float = off / z[4] + (origin.distance_to(c[0]) - z[4]) * 1.5
 		if score < best_score:
 			best_score = score
 			best = {"zone": z[5], "part": z[6], "point": c[1].lerp(c[0], 0.6)}
