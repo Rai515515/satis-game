@@ -10,8 +10,8 @@ const FP_POS := Vector3(0, 1.55, 2.75)
 const FP_AT := Vector3(0, 1.0, 0)
 const SIDE_POS := Vector3(0.2, 1.5, 3.7)
 const SIDE_AT := Vector3(-0.15, 1.12, 0)
-const WIDE_POS := Vector3(0.35, 1.95, 4.7)
-const WIDE_AT := Vector3(0, 1.15, -0.2)
+const WIDE_POS := Vector3(0.3, 1.85, 4.25)
+const WIDE_AT := Vector3(0, 1.2, -0.2)
 
 var app: Node                    # main.gd: world, ui, save
 var data: Dictionary

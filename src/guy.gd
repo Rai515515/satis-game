@@ -158,7 +158,7 @@ func _build_head() -> void:
 	for s in [-1.0, 1.0]:
 		k.ball(0.05, Vector3(0.2 * s, -0.01, 0), M.SKIN, Vector3(0.6, 1, 0.8))
 	k.ball(0.028, Vector3(0, -0.025, 0.195), M.SKIN.darkened(0.08))
-	k.dome(0.212, Vector3(0, 0.055, -0.015), M.HAIR, Vector3(1.02, 1.6, 1.02), Vector3(-14, 0, 0))
+	k.dome(0.212, Vector3(0, 0.05, -0.015), M.HAIR, Vector3(1.02, 1.2, 1.02), Vector3(-14, 0, 0))
 	k.ball(0.16, Vector3(0, 0.03, -0.075), M.HAIR, Vector3(1.2, 1.1, 0.9))
 	for i in 5:
 		k.ball(0.055, Vector3(-0.11 + i * 0.055, 0.17 + 0.012 * (i % 2), 0.12), M.HAIR, Vector3(1, 1.1, 0.8), Vector3(0, 0, 20))
@@ -509,7 +509,7 @@ func _sub(h: float) -> void:
 		if p.z < -1.4 or p.z > 0.9:
 			p.z = clampf(p.z, -1.4, 0.9)
 			prev[i].z = p.z
-		p.y = minf(p.y, 3.4)
+		p.y = minf(p.y, 2.55)
 		pos[i] = p
 
 func _align(a: Vector3, b: Vector3, side: Vector3) -> Basis:

@@ -316,6 +316,8 @@ func set_status(value: float, time_left: float, full: bool) -> void:
 	bar.value = value
 	timer_label.text = str(int(ceil(time_left)))
 	special_btn.visible = full
+	if full:
+		hint_label.visible = false
 
 func special_mode(name: String) -> void:
 	if bar == null:

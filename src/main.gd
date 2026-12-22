@@ -51,6 +51,9 @@ func _ready() -> void:
 	for s in scenes:
 		if s.id == scene_id and s.error == "":
 			play_scene(s)
+			# screenshot helper, only on a developer's own machine
+			if _url_param("full") == "1" and str(JavaScriptBridge.eval("location.hostname", true)) == "localhost":
+				game.bar = 100.0
 
 func _url_param(key: String) -> String:
 	if not web:
@@ -91,7 +94,7 @@ func _build_world() -> void:
 	girl = Girl.new()
 	add_child(girl)
 	girl.position = Vector3(-0.78, 0, 0.45)
-	girl.rotation.y = 1.15
+	girl.rotation.y = 0.7
 	girl.build_hands(camera)
 	girl.show_hands(false)
 	props = Props.new()
@@ -119,6 +122,8 @@ func screen_size() -> Vector2:
 # Keep the same view on tall phones, wide phones and desktops.
 func _fit() -> void:
 	var s := screen_size()
+	var window := get_window().size
+	get_viewport().scaling_3d_scale = clampf(800.0 / maxf(1.0, minf(window.x, window.y)), 0.65, 1.0)
 	if s.x / maxf(1.0, s.y) <= 0.5626:
 		camera.keep_aspect = Camera3D.KEEP_WIDTH
 		camera.fov = 40.0

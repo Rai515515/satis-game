@@ -160,8 +160,8 @@ func step(dt: float) -> void:
 			a.t += dt
 			var t: float = a.t
 			var k := clampf(t / 0.07, 0.0, 1.0) if t < 0.12 else clampf(1.0 - (t - 0.12) / 0.2, 0.0, 1.0)
-			var to: Vector3 = a.to
 			var s := -1.0 if i == 0 else 1.0
+			var to: Vector3 = a.to + Vector3(0.13 * s, -0.07, 0)     # beside the spot, not over his face
 			var b := Basis.from_euler(Vector3(1.25, 0, 0.5 * s))
 			if a.style == "punch":
 				b = Basis.from_euler(Vector3(0.1, 0, 1.4 * s))
