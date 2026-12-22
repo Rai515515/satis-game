@@ -142,7 +142,7 @@ func finish() -> void:
 	app.girl.mood("happy")
 	app.girl.show_hands(false)
 	cam_goal = Vector3(0.15, 1.55, 4.3)
-	cam_goal_at = Vector3(-0.1, 0.62, 0)
+	cam_goal_at = Vector3(-0.1, 0.3, 0)
 	stars_won = 0
 	for i in 3:
 		if bar >= T.STARS_AT[i] and (i < 2 or special_used):

@@ -22,22 +22,15 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/godot-cache
-          key: godot-${{ env.GODOT_VERSION }}-nothreads
+          key: godot-editor-${{ env.GODOT_VERSION }}
       - name: Download Godot
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/godot-cache && cd ~/godot-cache
-          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
-          curl -sSfLO $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
-          curl -sSfLO $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          curl -sSfLO https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
           unzip -q Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
           mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot
-          unzip -q -j Godot_v${GODOT_VERSION}-stable_export_templates.tpz templates/web_nothreads_release.zip templates/web_nothreads_debug.zip templates/version.txt -d templates
-          rm *.zip *.tpz
-      - name: Install templates
-        run: |
-          d=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          mkdir -p $d && cp ~/godot-cache/templates/* $d/
+          rm *.zip
       - name: Test
         run: GODOT=$HOME/godot-cache/godot tests/run.sh
       - name: Export web
