@@ -1,0 +1,53 @@
+{
+  "id": "scene02",
+  "order": 2,
+  "title": "The Gift",
+  "goof": "Her birthday gift is a used charger.",
+  "theme": {
+    "wall": "ffc2d6",
+    "floor": "b97a4f",
+    "accent": "8f6bff",
+    "sky": "ffd9a0"
+  },
+  "intro": [
+    {
+      "who": "guy",
+      "text": "Happy birthday! It's a charger."
+    },
+    {
+      "who": "girl",
+      "text": "It has your name on it."
+    },
+    {
+      "who": "guy",
+      "text": "Barely used!"
+    }
+  ],
+  "retorts": [
+    "It's vintage!",
+    "It charges... sometimes.",
+    "The thought counts!",
+    "I wrapped it myself. In a bag.",
+    "There's no receipt, sorry.",
+    "It's 5 watts of love!"
+  ],
+  "props": [
+    "pillow",
+    "frying_pan",
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket",
+    "slipper"
+  ],
+  "special": [
+    "giant_slipper"
+  ],
+  "end_titles": [
+    "Gift Returned",
+    "No Exchange Policy",
+    "Fully Discharged",
+    "Best Present Ever (for her)"
+  ]
+}

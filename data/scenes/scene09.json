@@ -1,0 +1,53 @@
+{
+  "id": "scene09",
+  "order": 9,
+  "title": "Mom's Cooking",
+  "goof": "\"My mom makes it better.\"",
+  "theme": {
+    "wall": "ffd0a0",
+    "floor": "9c6b4a",
+    "accent": "e8484c",
+    "sky": "ffb37a"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "I cooked for three hours."
+    },
+    {
+      "who": "guy",
+      "text": "My mom makes it better."
+    },
+    {
+      "who": "girl",
+      "text": "Then fly to your mom."
+    }
+  ],
+  "retorts": [
+    "She adds more salt!",
+    "Yours is... also food.",
+    "I'll call her for the recipe.",
+    "Second best is still a medal!",
+    "I meant better-looking pots.",
+    "Mmm! Too late?"
+  ],
+  "props": [
+    "frying_pan",
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket",
+    "slipper",
+    "pillow"
+  ],
+  "special": [
+    "ladle"
+  ],
+  "end_titles": [
+    "Master Chef",
+    "Served Hot",
+    "Five Star Launch",
+    "Compliments To The Chef"
+  ]
+}

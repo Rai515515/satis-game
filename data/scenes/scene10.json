@@ -1,0 +1,61 @@
+{
+  "id": "scene10",
+  "order": 10,
+  "title": "Overreacting",
+  "goof": "\"You're overreacting.\"",
+  "theme": {
+    "wall": "ff9ecb",
+    "floor": "6f4b5e",
+    "accent": "ffd23f",
+    "sky": "ff7a6b"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "Nine things today. NINE."
+    },
+    {
+      "who": "guy",
+      "text": "You're overreacting."
+    },
+    {
+      "who": "girl",
+      "text": "You haven't SEEN overreacting."
+    }
+  ],
+  "retorts": [
+    "Now THIS is a reaction.",
+    "I take it all back!",
+    "Under-reacting is fine too!",
+    "Who invited the buffalo?",
+    "I'd like to rephrase.",
+    "Perfectly reasonable, actually."
+  ],
+  "props": [
+    "slipper",
+    "pillow",
+    "frying_pan",
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket"
+  ],
+  "special": [
+    "buffalo",
+    "giant_slipper",
+    "fridge",
+    "giant_k",
+    "hand_flick",
+    "tv_swallow",
+    "bed_launch",
+    "washing_machine",
+    "ladle"
+  ],
+  "end_titles": [
+    "Perfectly Reasonable",
+    "Legendary Overreaction",
+    "Full Season Finale",
+    "Queen Of Consequences"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "scene01",
+  "order": 1,
+  "title": "Calm Down",
+  "goof": "He told her to calm down.",
+  "theme": {
+    "wall": "ffd59a",
+    "floor": "c98a55",
+    "accent": "ff7a6b",
+    "sky": "8fd8ff"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "I've had the worst day ever!"
+    },
+    {
+      "who": "guy",
+      "text": "Babe. Calm down."
+    },
+    {
+      "who": "girl",
+      "text": "Oh. I'll show you calm."
+    }
+  ],
+  "retorts": [
+    "Is this calm?",
+    "You seem... not calm.",
+    "I meant it nicely!",
+    "Okay, deep breaths. Mine.",
+    "Calm is a journey!",
+    "Noted. Very noted."
+  ],
+  "props": [
+    "slipper",
+    "pillow",
+    "frying_pan",
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket"
+  ],
+  "special": [
+    "buffalo"
+  ],
+  "end_titles": [
+    "Certified Calm",
+    "Zen Master",
+    "Totally Relaxed Now",
+    "Inner Peace Achieved"
+  ]
+}

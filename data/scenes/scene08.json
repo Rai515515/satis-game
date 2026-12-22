@@ -1,0 +1,53 @@
+{
+  "id": "scene08",
+  "order": 8,
+  "title": "Pink Dress",
+  "goof": "He washed her white dress with red socks.",
+  "theme": {
+    "wall": "c2f0f0",
+    "floor": "c7956a",
+    "accent": "ff6fa5",
+    "sky": "aee8ff"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "My white dress... is PINK."
+    },
+    {
+      "who": "guy",
+      "text": "Surprise colour!"
+    },
+    {
+      "who": "girl",
+      "text": "Your turn for a wash."
+    }
+  ],
+  "retorts": [
+    "Pink suits you!",
+    "The socks started it.",
+    "It's limited edition now.",
+    "I used soap! Once.",
+    "Now we match... somehow.",
+    "Laundry is an art."
+  ],
+  "props": [
+    "water_bucket",
+    "slipper",
+    "pillow",
+    "frying_pan",
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper"
+  ],
+  "special": [
+    "washing_machine"
+  ],
+  "end_titles": [
+    "Deep Cleaned",
+    "Colour Fast",
+    "Spin Cycle Survivor",
+    "Washed And Wrung"
+  ]
+}

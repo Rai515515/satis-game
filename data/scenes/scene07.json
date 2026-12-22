@@ -1,0 +1,53 @@
+{
+  "id": "scene07",
+  "order": 7,
+  "title": "5 Minutes Away",
+  "goof": "\"5 minutes away\" - still in bed.",
+  "theme": {
+    "wall": "ffe6a8",
+    "floor": "b5835f",
+    "accent": "6c8cff",
+    "sky": "ffc98a"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "Where are you?"
+    },
+    {
+      "who": "guy",
+      "text": "5 minutes away!"
+    },
+    {
+      "who": "girl",
+      "text": "I can SEE your blanket."
+    }
+  ],
+  "retorts": [
+    "Make it 10 minutes.",
+    "I was mentally on the way.",
+    "My socks are ready!",
+    "Traffic in the hallway.",
+    "I'm basically there.",
+    "Five bed minutes."
+  ],
+  "props": [
+    "chair",
+    "newspaper",
+    "water_bucket",
+    "slipper",
+    "pillow",
+    "frying_pan",
+    "flower_pot",
+    "watermelon"
+  ],
+  "special": [
+    "bed_launch"
+  ],
+  "end_titles": [
+    "Finally Up",
+    "Alarm Clock Of Doom",
+    "Arrived On Time (Flying)",
+    "Snooze Cancelled"
+  ]
+}

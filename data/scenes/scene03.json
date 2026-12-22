@@ -1,0 +1,53 @@
+{
+  "id": "scene03",
+  "order": 3,
+  "title": "The Last Slice",
+  "goof": "He ate her saved last slice.",
+  "theme": {
+    "wall": "bfe8c8",
+    "floor": "d29a62",
+    "accent": "ffb020",
+    "sky": "9fe0ff"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "Where is my last slice?"
+    },
+    {
+      "who": "guy",
+      "text": "It looked lonely."
+    },
+    {
+      "who": "girl",
+      "text": "It had my NAME on it."
+    }
+  ],
+  "retorts": [
+    "It was delicious, though.",
+    "I left you the box!",
+    "The crust is still... no.",
+    "I'll order more. Next week.",
+    "Technically it was old.",
+    "It called to me!"
+  ],
+  "props": [
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket",
+    "slipper",
+    "pillow",
+    "frying_pan",
+    "flower_pot"
+  ],
+  "special": [
+    "fridge"
+  ],
+  "end_titles": [
+    "Leftover Avenger",
+    "Slice of Justice",
+    "Cold Storage Champion",
+    "Never Touch My Food"
+  ]
+}

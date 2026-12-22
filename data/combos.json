@@ -1,0 +1,14 @@
+[
+  {"id": "double_tap", "name": "Double Tap", "hint": "Two on the head, then one in the middle.", "steps": ["slap_head", "slap_head", "slap_belly"]},
+  {"id": "kitchen", "name": "Kitchen Rage", "hint": "Cookware first. Fruit after.", "steps": ["throw_frying_pan", "throw_watermelon"]},
+  {"id": "bedtime", "name": "Bedtime Story", "hint": "Something soft, then something to read.", "steps": ["throw_pillow", "throw_newspaper"]},
+  {"id": "monsoon", "name": "Monsoon", "hint": "Water him, then pot him like a plant.", "steps": ["throw_water_bucket", "throw_flower_pot"]},
+  {"id": "classic", "name": "The Classic", "hint": "The oldest weapon, then a slap.", "steps": ["throw_slipper", "slap_*"]},
+  {"id": "ping_pong", "name": "Ping Pong", "hint": "Left. Right. Left.", "steps": ["swipe_left", "swipe_right", "swipe_left"]},
+  {"id": "yo_yo", "name": "Yo-Yo", "hint": "Send him up, bring him down.", "steps": ["fling_up", "fling_down"]},
+  {"id": "timber", "name": "Timber!", "hint": "Legs first, then the big finish.", "steps": ["slap_leg", "slap_leg", "punch_*"]},
+  {"id": "tickle", "name": "Tickle Attack", "hint": "Foot, belly, hand. Gently.", "steps": ["slap_foot", "slap_belly", "slap_hand"]},
+  {"id": "one_two", "name": "One Two", "hint": "Charge once, then charge again.", "steps": ["punch_head", "punch_body"]},
+  {"id": "interior", "name": "Interior Design", "hint": "Furnish him. Then add a plant.", "steps": ["throw_chair", "throw_flower_pot"]},
+  {"id": "full_combo", "name": "Grand Finale", "hint": "Punch, swipe, fling. No pauses.", "steps": ["punch_*", "swipe_*", "fling_*"]}
+]

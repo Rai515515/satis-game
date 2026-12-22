@@ -1,0 +1,53 @@
+{
+  "id": "scene06",
+  "order": 6,
+  "title": "Spoiler",
+  "goof": "He spoiled the final episode.",
+  "theme": {
+    "wall": "ffb59a",
+    "floor": "7d5a48",
+    "accent": "3fa7d6",
+    "sky": "23305e"
+  },
+  "intro": [
+    {
+      "who": "girl",
+      "text": "No spoilers. I watch tonight."
+    },
+    {
+      "who": "guy",
+      "text": "The butler did it!"
+    },
+    {
+      "who": "girl",
+      "text": "...you're IN the show now."
+    }
+  ],
+  "retorts": [
+    "He also dies twice!",
+    "It's not a spoiler if it's bad.",
+    "I only told you the ending.",
+    "The dog survives! Oh, oops.",
+    "Season two explains it.",
+    "You'd have guessed!"
+  ],
+  "props": [
+    "flower_pot",
+    "watermelon",
+    "chair",
+    "newspaper",
+    "water_bucket",
+    "slipper",
+    "pillow",
+    "frying_pan"
+  ],
+  "special": [
+    "tv_swallow"
+  ],
+  "end_titles": [
+    "Spoiler Free Forever",
+    "Season Finale",
+    "Cancelled After One Episode",
+    "To Be Continued"
+  ]
+}
