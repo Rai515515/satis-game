@@ -2,13 +2,29 @@
 
 Generated 2026-12-23 from a re-import of every file. Units metres, Y up, characters face +Z, `_l` = negative X.
 
-Total size: 2.17 MB (3 files). Budget: 12 MB for everything.
+Total size: 3.46 MB (19 files). Budget: 12 MB for everything.
 
-| File | Size | Triangles | Objects | Texture | Bones | Shape keys | Animations |
-|---|---|---|---|---|---|---|---|
-| girl.glb | 935 KB | 11432 | girl | 1024x1024 | 19 | angry, furious, happy, evil_smile, disgusted, blink, mouth_open | eye_twitch, idle, point, roll_sleeves, talk, victory |
-| girl_hands.glb | 188 KB | 4700 | hand_l, hand_r | 512x512 | 0 | - | - |
-| guy.glb | 1000 KB | 11092 | guy | 1024x1024 | 18 | smug, shocked, squashed, dizzy, fake_sorry, pain_funny, scared, proud, asleep, blink, mouth_open, cheeks_puffed | - |
+| File | Size | Triangles | Objects | Texture | Size (m) | Bones | Shape keys | Animations |
+|---|---|---|---|---|---|---|---|---|
+| balloon.glb | 34 KB | 416 | balloon | 512x512 | 0.4 x 0.4 x 1.044 | 0 | - | - |
+| cake.glb | 88 KB | 1264 | cake | 512x512 | 0.46 x 0.46 x 0.327 | 0 | - | - |
+| cushion.glb | 44 KB | 576 | cushion | 512x512 | 0.447 x 0.447 x 0.157 | 0 | - | - |
+| foam_roller.glb | 48 KB | 504 | foam_roller | 512x512 | 0.7 x 0.148 x 0.15 | 0 | - | - |
+| gift_box.glb | 43 KB | 624 | gift_box | 512x512 | 0.33 x 0.33 x 0.449 | 0 | - | - |
+| girl.glb | 935 KB | 11432 | girl | 1024x1024 | - | 19 | angry, furious, happy, evil_smile, disgusted, blink, mouth_open | eye_twitch, idle, point, roll_sleeves, talk, victory |
+| girl_hands.glb | 188 KB | 4700 | hand_l, hand_r | 512x512 | - | 0 | - | - |
+| guy.glb | 1000 KB | 11092 | guy | 1024x1024 | - | 18 | smug, shocked, squashed, dizzy, fake_sorry, pain_funny, scared, proud, asleep, blink, mouth_open, cheeks_puffed | - |
+| incense_holder.glb | 33 KB | 424 | incense_holder | 512x512 | 0.26 x 0.05 x 0.272 | 0 | - | - |
+| party_hat.glb | 49 KB | 376 | party_hat | 512x512 | 0.221 x 0.221 x 0.287 | 0 | - | - |
+| party_popper.glb | 40 KB | 320 | party_popper | 512x512 | 0.11 x 0.109 x 0.27 | 0 | - | - |
+| pinata_stick.glb | 17 KB | 76 | pinata_stick | 512x512 | 0.9 x 0.04 x 0.179 | 0 | - | - |
+| room_party.glb | 318 KB | 4218 | room_party | 1024x1024 | - | 0 | - | - |
+| room_yoga.glb | 314 KB | 5140 | room_yoga | 1024x1024 | - | 0 | - | - |
+| singing_bowl.glb | 41 KB | 440 | singing_bowl | 512x512 | 0.336 x 0.306 x 0.105 | 0 | - | - |
+| stress_ball.glb | 38 KB | 410 | stress_ball | 512x512 | 0.09 x 0.093 x 0.08 | 0 | - | - |
+| wall_break_01.glb | 47 KB | 800 | wall_break_01 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| wall_break_02.glb | 70 KB | 1090 | wall_break_02 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| yoga_mat.glb | 27 KB | 420 | yoga_mat | 512x512 | 1.69 x 0.62 x 0.179 | 0 | - | - |
 
 ## Characters
 
@@ -49,3 +65,10 @@ Static meshes (the brief lists no animations for them). One 512 texture.
 The new guy.glb is one skinned mesh with the skeleton above, as brief v2 asks, so the loader needs a small change to use it
 (drive the bones instead of moving separate objects, and set the face with shape keys instead of face_* children).
 This art branch does not touch any code.
+
+## Rooms, wall pieces and props
+Rooms: floor at Y=0, back wall centred on Z=-1.6 with a 2 x 2.2 m opening between X -1 and 1, open play area kept clear
+(decor only outside X -1.1..1.1 / Z -1.3..1.1). Soft shadows and light are baked into each room's single 1024 texture.
+wall_break_NN: 2 x 2.2 m, 0.15 m thick, origin bottom centre; baked inside its room with the same light, so it matches the wall around the opening.
+Props: centred on their own middle (bounding-box centre), real-world size, one 512 texture each with soft shading baked in.
+Size (m) column = width x depth x height in Blender axes (X, depth, up).
