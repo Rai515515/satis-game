@@ -2,28 +2,44 @@
 
 Generated 2026-12-23 from a re-import of every file. Units metres, Y up, characters face +Z, `_l` = negative X.
 
-Total size: 3.46 MB (19 files). Budget: 12 MB for everything.
+Total size: 4.74 MB (35 files). Budget: 12 MB for everything.
 
 | File | Size | Triangles | Objects | Texture | Size (m) | Bones | Shape keys | Animations |
 |---|---|---|---|---|---|---|---|---|
+| baguette.glb | 37 KB | 628 | baguette | 512x512 | 0.679 x 0.084 x 0.086 | 0 | - | - |
 | balloon.glb | 34 KB | 416 | balloon | 512x512 | 0.4 x 0.4 x 1.044 | 0 | - | - |
+| blue_tick.glb | 28 KB | 200 | blue_tick | 512x512 | 0.333 x 0.048 x 0.193 | 0 | - | - |
 | cake.glb | 88 KB | 1264 | cake | 512x512 | 0.46 x 0.46 x 0.327 | 0 | - | - |
 | cushion.glb | 44 KB | 576 | cushion | 512x512 | 0.447 x 0.447 x 0.157 | 0 | - | - |
+| dough.glb | 52 KB | 644 | dough | 512x512 | 0.236 x 0.22 x 0.12 | 0 | - | - |
+| emoji_ball.glb | 51 KB | 812 | emoji_ball | 512x512 | 0.295 x 0.3 x 0.3 | 0 | - | - |
 | foam_roller.glb | 48 KB | 504 | foam_roller | 512x512 | 0.7 x 0.148 x 0.15 | 0 | - | - |
+| giant_phone.glb | 39 KB | 728 | giant_phone | 512x512 | 0.46 x 0.071 x 0.92 | 0 | - | - |
 | gift_box.glb | 43 KB | 624 | gift_box | 512x512 | 0.33 x 0.33 x 0.449 | 0 | - | - |
 | girl.glb | 935 KB | 11432 | girl | 1024x1024 | - | 19 | angry, furious, happy, evil_smile, disgusted, blink, mouth_open | eye_twitch, idle, point, roll_sleeves, talk, victory |
 | girl_hands.glb | 188 KB | 4700 | hand_l, hand_r | 512x512 | - | 0 | - | - |
 | guy.glb | 1000 KB | 11092 | guy | 1024x1024 | - | 18 | smug, shocked, squashed, dizzy, fake_sorry, pain_funny, scared, proud, asleep, blink, mouth_open, cheeks_puffed | - |
 | incense_holder.glb | 33 KB | 424 | incense_holder | 512x512 | 0.26 x 0.05 x 0.272 | 0 | - | - |
+| ketchup_bottle.glb | 31 KB | 288 | ketchup_bottle | 512x512 | 0.084 x 0.089 x 0.228 | 0 | - | - |
+| keyboard.glb | 119 KB | 1296 | keyboard | 512x512 | 0.9 x 0.365 x 0.083 | 0 | - | - |
 | party_hat.glb | 49 KB | 376 | party_hat | 512x512 | 0.221 x 0.221 x 0.287 | 0 | - | - |
 | party_popper.glb | 40 KB | 320 | party_popper | 512x512 | 0.11 x 0.109 x 0.27 | 0 | - | - |
 | pinata_stick.glb | 17 KB | 76 | pinata_stick | 512x512 | 0.9 x 0.04 x 0.179 | 0 | - | - |
+| pizza_box.glb | 50 KB | 688 | pizza_box | 512x512 | 0.4 x 0.547 x 0.349 | 0 | - | - |
+| rolling_pin.glb | 38 KB | 408 | rolling_pin | 512x512 | 0.538 x 0.064 x 0.064 | 0 | - | - |
+| room_chat.glb | 262 KB | 4560 | room_chat | 1024x1024 | - | 0 | - | - |
+| room_kitchen_night.glb | 276 KB | 4456 | room_kitchen_night | 1024x1024 | - | 0 | - | - |
 | room_party.glb | 318 KB | 4218 | room_party | 1024x1024 | - | 0 | - | - |
 | room_yoga.glb | 314 KB | 5140 | room_yoga | 1024x1024 | - | 0 | - | - |
 | singing_bowl.glb | 41 KB | 440 | singing_bowl | 512x512 | 0.336 x 0.306 x 0.105 | 0 | - | - |
 | stress_ball.glb | 38 KB | 410 | stress_ball | 512x512 | 0.09 x 0.093 x 0.08 | 0 | - | - |
+| toaster.glb | 44 KB | 756 | toaster | 512x512 | 0.31 x 0.19 x 0.245 | 0 | - | - |
+| typing_dots.glb | 39 KB | 488 | typing_dots | 512x512 | 0.36 x 0.098 x 0.18 | 0 | - | - |
+| voice_note.glb | 76 KB | 1446 | voice_note | 512x512 | 0.6 x 0.111 x 0.18 | 0 | - | - |
 | wall_break_01.glb | 47 KB | 800 | wall_break_01 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | wall_break_02.glb | 70 KB | 1090 | wall_break_02 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| wall_break_03.glb | 60 KB | 960 | wall_break_03 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| wall_break_04.glb | 52 KB | 828 | wall_break_04 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | yoga_mat.glb | 27 KB | 420 | yoga_mat | 512x512 | 1.69 x 0.62 x 0.179 | 0 | - | - |
 
 ## Characters
