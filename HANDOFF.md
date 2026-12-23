@@ -1,6 +1,6 @@
 # Handoff — version v1.0
 
-Live link (needs Pages switched on): https://rai515515.github.io/satis-game/
+Live link: https://rai515515.github.io/satis-game/
 Spec: docs/SPEC.md. Repo: `Rai515515/satis-game` (the spec says "satisfaction-game"; this is the one that was attached).
 
 ## Done
@@ -11,9 +11,8 @@ Spec: docs/SPEC.md. Repo: `Rai515515/satis-game` (the spec says "satisfaction-ga
 - Checked in headless Chrome at 405x720: all screens, 0 console errors.
 
 ## Next
-- Owner: Settings > Pages > Source > GitHub Actions, then Actions > "Test, build, deploy" > re-run failed jobs.
-- Then check the live site's /version.txt equals the latest commit on main.
-- Phone test: touch feel, sound, fps.
+- Phone test by the owner: touch feel, sound, fps, share menu, save after reopening.
+- Artist .glb files into assets/models/.
 
 ## Known problems
 - Never run on a real phone: fps and sound are unmeasured (headless Chrome with no graphics chip gave ~11 fps, which says nothing about phones).
