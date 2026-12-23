@@ -2,16 +2,18 @@
 
 Generated 2026-12-23 from a re-import of every file. Units metres, Y up, characters face +Z, `_l` = negative X.
 
-Total size: 8.92 MB (83 files). Budget: 12 MB for everything.
+Total size: 10.04 MB (92 files). Budget: 12 MB for everything.
 
 | File | Size | Triangles | Objects | Texture | Size (m) | Bones | Shape keys | Animations |
 |---|---|---|---|---|---|---|---|---|
 | alarm_clock.glb | 57 KB | 756 | alarm_clock | 512x512 | 0.19 x 0.079 x 0.237 | 0 | - | - |
 | baguette.glb | 37 KB | 628 | baguette | 512x512 | 0.679 x 0.084 x 0.086 | 0 | - | - |
 | balloon.glb | 34 KB | 416 | balloon | 512x512 | 0.4 x 0.4 x 1.044 | 0 | - | - |
+| bed_base.glb | 124 KB | 1156 | bed_base, bed_flap | 1024x1024 | 1.1 x 2.18 x 1.05 | 0 | - | - |
 | belan.glb | 26 KB | 288 | belan | 512x512 | 0.48 x 0.072 x 0.072 | 0 | - | - |
 | blanket.glb | 78 KB | 784 | blanket | 512x512 | 0.624 x 0.48 x 0.21 | 0 | - | - |
 | blue_tick.glb | 28 KB | 200 | blue_tick | 512x512 | 0.333 x 0.048 x 0.193 | 0 | - | - |
+| buffalo.glb | 211 KB | 3436 | buffalo | 1024x1024 | 1.536 x 2.877 x 1.675 | 0 | - | - |
 | cake.glb | 88 KB | 1264 | cake | 512x512 | 0.46 x 0.46 x 0.327 | 0 | - | - |
 | chair.glb | 41 KB | 688 | chair | 512x512 | 0.54 x 0.504 x 0.999 | 0 | - | - |
 | chilli.glb | 33 KB | 292 | chilli | 512x512 | 0.212 x 0.044 x 0.062 | 0 | - | - |
@@ -25,8 +27,12 @@ Total size: 8.92 MB (83 files). Budget: 12 MB for everything.
 | face_mask.glb | 45 KB | 528 | face_mask | 512x512 | 0.338 x 0.245 x 0.14 | 0 | - | - |
 | film_reel.glb | 51 KB | 588 | film_reel | 512x512 | 0.49 x 0.062 x 0.32 | 0 | - | - |
 | foam_roller.glb | 48 KB | 504 | foam_roller | 512x512 | 0.7 x 0.148 x 0.15 | 0 | - | - |
+| fridge.glb | 80 KB | 832 | fridge | 1024x1024 | 0.85 x 0.805 x 2.03 | 0 | - | - |
 | frying_pan.glb | 31 KB | 456 | frying_pan | 512x512 | 0.619 x 0.36 x 0.079 | 0 | - | - |
+| giant_hand.glb | 232 KB | 2580 | giant_hand | 1024x1024 | 2.03 x 0.875 x 0.59 | 0 | - | - |
+| giant_k.glb | 67 KB | 1344 | giant_k | 512x512 | 1.198 x 0.33 x 1.701 | 0 | - | - |
 | giant_phone.glb | 39 KB | 728 | giant_phone | 512x512 | 0.46 x 0.071 x 0.92 | 0 | - | - |
+| giant_slipper.glb | 47 KB | 704 | giant_slipper | 512x512 | 0.629 x 1.6 x 0.356 | 0 | - | - |
 | gift_box.glb | 43 KB | 624 | gift_box | 512x512 | 0.33 x 0.33 x 0.449 | 0 | - | - |
 | girl.glb | 935 KB | 11432 | girl | 1024x1024 | - | 19 | angry, furious, happy, evil_smile, disgusted, blink, mouth_open | eye_twitch, idle, point, roll_sleeves, talk, victory |
 | girl_hands.glb | 188 KB | 4700 | hand_l, hand_r | 512x512 | - | 0 | - | - |
@@ -39,6 +45,7 @@ Total size: 8.92 MB (83 files). Budget: 12 MB for everything.
 | kadhai_lid.glb | 26 KB | 288 | kadhai_lid | 512x512 | 0.34 x 0.34 x 0.13 | 0 | - | - |
 | ketchup_bottle.glb | 31 KB | 288 | ketchup_bottle | 512x512 | 0.084 x 0.089 x 0.228 | 0 | - | - |
 | keyboard.glb | 119 KB | 1296 | keyboard | 512x512 | 0.9 x 0.365 x 0.083 | 0 | - | - |
+| ladle.glb | 42 KB | 588 | ladle | 512x512 | 2.884 x 0.88 x 0.924 | 0 | - | - |
 | laundry_basket.glb | 85 KB | 1180 | laundry_basket | 512x512 | 0.49 x 0.49 x 0.36 | 0 | - | - |
 | lipstick.glb | 31 KB | 268 | lipstick | 512x512 | 0.106 x 0.048 x 0.15 | 0 | - | - |
 | masala_box.glb | 66 KB | 832 | masala_box | 512x512 | 0.472 x 0.392 x 0.078 | 0 | - | - |
@@ -72,6 +79,7 @@ Total size: 8.92 MB (83 files). Budget: 12 MB for everything.
 | soda_cup.glb | 47 KB | 272 | soda_cup | 512x512 | 0.14 x 0.14 x 0.338 | 0 | - | - |
 | stress_ball.glb | 38 KB | 410 | stress_ball | 512x512 | 0.09 x 0.093 x 0.08 | 0 | - | - |
 | toaster.glb | 44 KB | 756 | toaster | 512x512 | 0.31 x 0.19 x 0.245 | 0 | - | - |
+| tv.glb | 152 KB | 2396 | tv | 1024x1024 | 2.1 x 0.96 x 2.442 | 0 | - | - |
 | typing_dots.glb | 39 KB | 488 | typing_dots | 512x512 | 0.36 x 0.098 x 0.18 | 0 | - | - |
 | voice_note.glb | 76 KB | 1446 | voice_note | 512x512 | 0.6 x 0.111 x 0.18 | 0 | - | - |
 | wall_break_01.glb | 47 KB | 800 | wall_break_01 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
@@ -84,6 +92,7 @@ Total size: 8.92 MB (83 files). Budget: 12 MB for everything.
 | wall_break_08.glb | 41 KB | 624 | wall_break_08 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | wall_break_09.glb | 59 KB | 924 | wall_break_09 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | wall_break_10.glb | 45 KB | 760 | wall_break_10 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| washing_machine.glb | 138 KB | 1880 | washing_machine, washing_machine_door | 1024x1024 | 1.7 x 1.77 x 2.1 | 0 | - | - |
 | water_bucket.glb | 35 KB | 300 | water_bucket | 512x512 | 0.324 x 0.32 x 0.427 | 0 | - | - |
 | water_jug.glb | 40 KB | 492 | water_jug | 512x512 | 0.218 x 0.158 x 0.276 | 0 | - | - |
 | watermelon.glb | 47 KB | 560 | watermelon | 512x512 | 0.53 x 0.34 x 0.34 | 0 | - | - |
@@ -142,3 +151,16 @@ Size (m) column = width x depth x height in Blender axes (X, depth, up).
 - `pan_armour_head`: saucepan worn upside down as a helmet, chin rope, handle out the back. Origin at the guy's `head` joint (0, 1.69, 0).
 Both are modelled in place on guy.glb: put each under a BoneAttachment3D on that bone and zero its local position. Checked on the guy (no hair through the pot).
 The pieces are not skinned, so they follow the bone rigidly.
+
+## Specials (step 4)
+Front = Godot +Z (the side that faces the player camera). One texture each (1024, or 512 for slipper, K and ladle).
+- **buffalo**: feet at Y=0, head toward +Z (as the old README asks). About 1.7 m tall, 2.9 m long.
+- **giant_slipper**: centred, toe toward -Z. 1.6 m long.
+- **giant_hand**: centred, fingers toward -X, wrist toward +X, palm down, index finger cocked behind the thumb for the flick. 2 m long.
+- **fridge**: centred. 2 m tall.
+- **giant_k**: centred, letter faces +Z. 1.7 m tall.
+- **tv**: centred, screen faces +Z, hungry face with an open mouth on the screen. 2.1 m wide.
+- **bed_base**: objects `bed_base` (frame, headboard, head half of the mattress) and `bed_flap` (foot half). `bed_flap`'s origin is on the hinge across the middle of the bed, so rotating it about its X axis folds the bed and launches him.
+- **washing_machine**: objects `washing_machine` and `washing_machine_door`. The door's origin is on its hinge (left edge), so rotating it about Y opens it. 2.1 m tall, big enough to swallow him.
+- **ladle**: centred, bowl toward -X, handle up toward +X. 2.9 m long.
+Final check: every file re-imported in Blender, names and triangle counts confirmed, one texture per file. See check/final_check.json.
