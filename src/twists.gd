@@ -188,7 +188,7 @@ func on_hit(kind: String, hit: Dictionary, strength: float) -> void:
 		"meditate":
 			if on:
 				_calm(false)
-				app.sfx.play("bong", 0.0, 0.5)
+				app.sfx.play("glass")
 				_win("INNER PEACE: GONE")
 		"pinata":
 			count += 1
@@ -250,7 +250,7 @@ func on_hit(kind: String, hit: Dictionary, strength: float) -> void:
 		"boss":
 			count += 1 if stage != 1 else 0
 			if stage == 0:
-				app.sfx.play("bong", 0.0, 1.3)
+				app.sfx.play("clang")
 				if count >= 4:
 					app.fx.burst(g.center(), Color("8b8f99"), 14, 3.0, 0.06)
 					strip_armour()
@@ -336,7 +336,7 @@ func _throw_k() -> void:
 	kay_dir = 1.0
 	count += 1
 	app.guy.do_act("throw", 0.4)
-	app.sfx.play("pop", 0.0, 1.4)
+	app.sfx.play("bubble", 0.0, 1.3)
 	app.game.taunt("k")
 
 # Finger over the flying k? Send it back.
@@ -366,7 +366,7 @@ func step(dt: float) -> void:
 			if not on and timer <= 0.0 and free:
 				_calm(true)
 				app.game.taunt("Ommmmm...")
-				app.sfx.play("bong", -8.0, 0.6)
+				app.sfx.play("gong", -8.0)
 				app.ui.twist("NOW! x2 while he hums")
 			elif on and timer <= 0.0:
 				_calm(false)
@@ -398,7 +398,7 @@ func step(dt: float) -> void:
 				if g.state == "stand":
 					g.do_act("chew", 1.4)
 					app.game.lose(6.0, "HE ATE SOME!")
-					app.sfx.play("crack", -4.0, 0.8)
+					app.sfx.play("crunch")
 					app.game.taunt("Mmm. Mine now.")
 				g.pose = "idle"
 				timer = 5.0
@@ -440,7 +440,7 @@ func step(dt: float) -> void:
 					g.talking = 0.3
 					app.ui.say("guy", _text.substr(0, n) + "...", 0.6)
 					if n % 3 == 0:
-						app.sfx.play("pop", -10.0, 1.3)
+						app.sfx.play("talk")
 				if timer <= 0.0:
 					on = false
 					timer = 5.0

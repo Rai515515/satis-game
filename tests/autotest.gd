@@ -52,12 +52,17 @@ func _run() -> void:
 		check(scene.error == "", "scene broken: " + str(scene.error))
 		if scene.error == "":
 			await play(scene)
+	test_sounds()
 	await test_every_hit()
 	await test_broken()
 	await test_save()
 	app.ui.show_book()
 	await frames(3)
 	app.sfx.stop_all()
+	app.music.stop()
+	await frames(5)
+	OS.delay_msec(300)     # let the sound thread let go
+	await frames(5)
 	app.queue_free()
 	await frames(5)
 	if failures.is_empty():
@@ -257,6 +262,21 @@ func test_every_hit() -> void:
 	for id in all:
 		check(app.save.data.hits.has(id), "never produced in tests: " + id)
 	print("ok  %d hit types, %d combos" % [all.size(), app.combos.size()])
+
+# Every sound named anywhere in the code must have a file.
+func test_sounds() -> void:
+	var find := RegEx.create_from_string("(?:sfx\\.play|_play|_boom)\\([^\\n]*?\"([a-z_]+)\"")
+	var names := {}
+	for f in DirAccess.get_files_at("res://src"):
+		if f.ends_with(".gd"):
+			for m in find.search_all(FileAccess.get_file_as_string("res://src/" + f)):
+				names[m.get_string(1)] = true
+	var table := preload("res://src/prop_table.gd")
+	for k in table.KINDS:
+		names[table.KINDS[k][4]] = true
+	for n in names:
+		check(ResourceLoader.exists("res://assets/sounds/%s_0.wav" % n), "no sound file for \"%s\"" % n)
+	print("ok  %d sounds" % names.size())
 
 func test_broken() -> void:
 	var path := "user://broken.json"

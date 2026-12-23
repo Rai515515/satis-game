@@ -163,7 +163,7 @@ func _bowl_ring(r: Dictionary, t: float) -> void:
 		var at := 0.55 + i * 0.38
 		if _once(r, "dong%d" % i, at):
 			app.girl.act("slap", app.camera, _head() + Vector3(0.36 if i % 2 == 0 else -0.36, 0.2, 0.2))
-			app.sfx.play("bong", 2.0, 0.8 + i * 0.12)
+			app.sfx.play("gong", 2.0, 0.8 + i * 0.12)
 			g.shake = 0.7
 			g.set_face("dizzy", 1.4)
 			_land(r, 0.4 if i < 2 else 0.8, "DONG!", _head())
@@ -213,7 +213,7 @@ func _balloon_lift(r: Dictionary, t: float) -> void:
 		for i in 5:
 			var b := _prop(r, "b%d" % i, "balloon", Vector3((i - 2) * 0.3, 0.2, 0.1), 0.95)
 			b.set_meta("x", (i - 2) * 0.26)
-		app.sfx.play("rise", -4.0, 0.9)
+		app.sfx.play("inflate", 0.0)
 	var up := clampf(t / 2.1, 0.0, 1.0)
 	up = up * up * 0.4
 	if t < 2.2:
@@ -226,7 +226,7 @@ func _balloon_lift(r: Dictionary, t: float) -> void:
 			b.position = b.position.lerp(hand + Vector3(x * 1.7, 0.75 + absf(x) * -0.4, -0.12), minf(1.0, _dt * 8.0))
 			b.rotation.z = sin(t * 3.0 + i) * 0.12
 			if _once(r, "pop%d" % i, 1.5 + i * 0.17):
-				app.sfx.play("pop", 3.0, 0.7 + i * 0.1)
+				app.sfx.play("balloon", 3.0, 0.7 + i * 0.1)
 				app.fx.burst(b.position + Vector3(0, 0.3, 0), Color("ff4f79"), 7, 2.2, 0.04)
 				_drop(r, "b%d" % i)
 	if _once(r, "fall", 2.2):
@@ -253,7 +253,7 @@ func _dough_head(r: Dictionary, t: float) -> void:
 		app.sfx.play("splat", 0.0, 0.7)
 		g.do_act("flail", 1.2)
 	if _once(r, "stretch", 0.5):
-		app.sfx.play("rise", -4.0, 0.6)
+		app.sfx.play("stretch", 0.0, 0.8)
 	if _once(r, "snap", 1.5):
 		app.girl.follow(app.camera, null)
 		app.sfx.play("boing", 4.0, 0.7)
@@ -287,7 +287,7 @@ func _toast_fire(r: Dictionary, t: float) -> void:
 			r.nodes[key].rotation = Vector3(k * 6.0, 0, k * 3.0)
 			if k >= 1.0:
 				_drop(r, key)
-				app.sfx.play("crack", -2.0, 1.2)
+				app.sfx.play("crunch", -2.0, 1.2)
 				app.fx.burst(aim + Vector3(0, 0, 0.3), Color("a8642c"), 7, 2.0, 0.04)
 				if i < 3:
 					g.wobble(aim, Vector3((i - 1) * 1.5, 0.3, -2.5))
@@ -313,7 +313,7 @@ func _bubble_trap(r: Dictionary, t: float) -> void:
 		k2.ball(0.13, Vector3(-0.45, 0.62, 0.55), Color.WHITE, Vector3(1.3, 0.8, 0.5), Vector3(0, 0, 35))
 		k2.ball(0.05, Vector3(-0.66, 0.38, 0.56), Color.WHITE)
 		r.nodes.ball.add_child(k2.commit(false, true))
-		app.sfx.play("pop", 0.0, 0.5)
+		app.sfx.play("inflate", 0.0, 1.2)
 	var ball: Node3D = r.nodes.get("ball")
 	if t < 2.0:
 		var k := minf(1.0, t / 0.3)
@@ -326,7 +326,7 @@ func _bubble_trap(r: Dictionary, t: float) -> void:
 			g.set_face("scared", 0.4)
 	if _once(r, "pop", 2.0):
 		_drop(r, "ball")
-		app.sfx.play("pop", 5.0, 0.8)
+		app.sfx.play("balloon", 5.0, 0.8)
 		app.fx.burst(Vector3(0, 1.3, 0.2), Color("9fe8b0"), 18, 3.0, 0.04)
 		g.let_go(g.capture_xf * Vector3(0, 1.2, 0), Vector3(0.4, 1.5, 0.5))
 		_land(r, 0.85, "LEFT ON READ!")
@@ -355,7 +355,7 @@ func _block_wall(r: Dictionary, t: float) -> void:
 	else:
 		wall.position.y = 1.2
 	if _once(r, "slam", 0.3):
-		app.sfx.play("crash", -4.0, 1.4)
+		app.sfx.play("glass", 0.0)
 		app.fx.trauma = 0.5
 	if t > 0.3 and t < 0.75:
 		var k := (t - 0.3) / 0.45
@@ -426,7 +426,7 @@ func ink(origin: Vector3, dir: Vector3) -> void:
 	app.game.pointer.ink_local = p
 	app.game.pointer.ink = g._attach["head"].global_transform * p
 	if _dot_count % 40 < n:
-		app.sfx.play("pop", -12.0, 1.6)
+		app.sfx.play("scribble")
 	for r in runs:
 		if r.type == "face_draw" and _dot_count > 14 and _once(r, "art", 0.0):
 			_land(r, 0.45, "MASTERPIECE!", _head())
@@ -436,7 +436,7 @@ func _dryer_blast(r: Dictionary, t: float) -> void:
 	if _once(r, "in", 0.0):
 		var d := _prop(r, "dryer", "hair_dryer", Vector3(1.4, 0.9, 1.7), 1.7)
 		d.rotation.y = PI / 2
-		app.sfx.play("whoosh", 0.0, 0.5)
+		app.sfx.play("bigwhoosh")
 	var d: Node3D = r.nodes.dryer
 	d.position = d.position.lerp(Vector3(0.28, 1.05 + sin(t * 50.0) * 0.008, 1.55), minf(1.0, _dt * 10.0))
 	if t > 0.4 and t < 1.7:
@@ -465,7 +465,7 @@ func _pause_air(r: Dictionary, t: float) -> void:
 		r.nodes.remote.rotation = Vector3(0.9, 0.2, 0)
 	if _once(r, "pause", 0.42):
 		g.frozen = true
-		app.sfx.play("ding", 2.0, 0.6)
+		app.sfx.play("rewind", 0.0)
 		app.ui.banner("II  HIT HIM NOW x2", Color("9fd0ff"), 1.6)
 		app.ui.film(true)
 		_land(r, 0.4, "PAUSE!", _head())
@@ -483,7 +483,7 @@ func _rewind_hit(r: Dictionary, t: float) -> void:
 		g.frozen = true
 		app.ui.film(true)
 		app.ui.banner("<<  REWIND", Color("9fd0ff"), 0.7)
-		app.sfx.play("rise", 0.0, 1.6)
+		app.sfx.play("rewind")
 		r.flags.from = film.size() - 1
 	if t < 0.9 and film.size() > 2:
 		var i := int(lerpf(r.flags.from, maxf(0.0, r.flags.from - 45.0), t / 0.9))
@@ -542,7 +542,7 @@ func _mega_blast(r: Dictionary, t: float) -> void:
 	for i in 3:
 		var at := 0.35 + i * 0.22
 		if _once(r, "moo%d" % i, at):
-			app.sfx.play("moo", 4.0, 1.3 + i * 0.2)
+			app.sfx.play("horn", 2.0, 0.9 + i * 0.12)
 			app.fx.trauma = 0.6
 			g.set_face("squashed", 0.4)
 			g.ruin_hair(0.4)
@@ -563,8 +563,7 @@ func _peg_clip(r: Dictionary, t: float) -> void:
 		app.girl.act("slap", app.camera, _head())
 	if _once(r, "snap", 0.12):
 		add_peg(g)
-		app.sfx.play("pop", 2.0, 0.6)
-		app.sfx.play("grunt", 0.0, 1.5)
+		app.sfx.play("snap", 2.0)
 		g.set_face("pain_funny", 1.2)
 		g.do_act("clutch_head", 0.7)
 		_land(r, 0.45, "SNAP!", _head())
@@ -594,7 +593,7 @@ func _line_swing(r: Dictionary, t: float) -> void:
 		for i in 2:
 			var p := _prop(r, "peg%d" % i, "clothes_peg", Vector3.ZERO, 2.6)
 			p.rotation.x = PI
-		app.sfx.play("rise", -4.0, 0.8)
+		app.sfx.play("stretch", 0.0, 0.8)
 	var up := smoothstep(0.0, 0.4, t) * 0.16
 	var swing := sin((t - 0.4) * 5.0) * 0.42 * clampf((t - 0.3) * 1.2, 0.0, 1.0)
 	if t < 2.6:
@@ -607,7 +606,7 @@ func _line_swing(r: Dictionary, t: float) -> void:
 		if t > 0.5 and fmod(t - 0.4, 0.628) < _dt:
 			app.sfx.play("whoosh", -3.0, 0.8)
 	if _once(r, "drop", 2.6):
-		app.sfx.play("pop", 3.0, 0.7)
+		app.sfx.play("snap", 3.0, 0.7)
 		g.unpin(Vector3(2.4, 1.6, 0.4))
 		_drop(r, "peg0")
 		_drop(r, "peg1")
@@ -663,11 +662,11 @@ func _cooker_seat(r: Dictionary, t: float) -> void:
 		if fmod(t, 0.09) < _dt * (0.4 + heat):
 			app.fx.burst(Vector3(randf_range(-0.35, 0.35), 0.62, 0.3), Color("f4f8ff"), 1, 0.7, 0.07, -1.5, 0.6)
 	if _once(r, "seeti", 1.5):
-		app.sfx.play("whistle", 4.0, 1.0)
+		app.sfx.play("steam", 2.0, 1.2)
 	if _once(r, "hit", 2.05):
 		g.knock(Vector3(0, 0.7, 0), Vector3(0.4, 8.5, 0.2))
 		g.set_face("shocked", 1.4)
-		app.sfx.play("crash", 0.0, 1.3)
+		app.sfx.play("burst", 2.0, 0.8)
 		app.fx.burst(Vector3(0, 0.7, 0.2), Color("f4f8ff"), 18, 3.0, 0.08, -0.5, 0.8)
 		_land(r, 1.0, "THREE WHISTLES!", Vector3(0, 0.8, 0.3))
 	if t > 2.3:
@@ -683,7 +682,7 @@ func _armour_rip(r: Dictionary, t: float) -> void:
 		app.sfx.play("whoosh", 2.0, 0.7)
 		if r.flags.had:
 			app.twists.strip_armour()
-			app.sfx.play("crash", -2.0, 1.5)
+			app.sfx.play("clang", 0.0)
 			g.set_face("shocked", 0.6)
 	var n: Node3D = r.nodes.pan
 	if t < 0.55:
@@ -696,7 +695,7 @@ func _armour_rip(r: Dictionary, t: float) -> void:
 		n.position += Vector3(-2.5, -1.0, 2.0) * _dt
 		n.rotation += Vector3(5, 0, 6) * _dt
 	if _once(r, "hit", 0.75):
-		app.sfx.play("bong", 4.0, 0.7)
+		app.sfx.play("pot", 2.0)
 		g.knock(_head(), Vector3(-2.4, 2.4, -2.6))
 		g.shake = 0.6
 		_land(r, 0.95, "RIPPED OFF!" if r.flags.had else "USED ARMOUR!", _head())
@@ -715,8 +714,7 @@ func _lightning_punch(r: Dictionary, t: float) -> void:
 		app.girl.charge(0.0)
 		app.girl.act("punch", app.camera, g.center())
 		app.ui.flash(Color.WHITE, 0.9)
-		app.sfx.play("crash", 5.0, 0.7)
-		app.sfx.play("crack", 3.0, 0.6)
+		app.sfx.play("thunder", 2.0, 1.0)
 		var k := Kit.new()
 		var at := Vector3(0.25, 3.6, 0)
 		for i in 6:

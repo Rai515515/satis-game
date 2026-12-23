@@ -143,23 +143,31 @@ func show_menu(scenes: Array) -> void:
 	row.add_theme_constant_override("separation", 20)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(row)
-	var snd := W.button("", W.CREAM, 30)
+	var snd := W.button("", W.CREAM, 26)
 	snd.name = "SoundButton"
-	snd.custom_minimum_size.x = 320
-	var shake := W.button("", W.CREAM, 30)
+	snd.custom_minimum_size.x = 206
+	var mus := W.button("", W.CREAM, 26)
+	mus.name = "MusicButton"
+	mus.custom_minimum_size.x = 206
+	var shake := W.button("", W.CREAM, 26)
 	shake.name = "ShakeButton"
-	shake.custom_minimum_size.x = 320
+	shake.custom_minimum_size.x = 206
 	var refresh := func():
 		snd.text = "Sound: " + ("ON" if app.save.data.sound else "OFF")
-		shake.text = "Less shake: " + ("ON" if app.save.data.reduced_shake else "OFF")
+		mus.text = "Music: " + ("ON" if app.save.data.music else "OFF")
+		shake.text = "Shake: " + ("LOW" if app.save.data.reduced_shake else "ON")
 	refresh.call()
 	snd.pressed.connect(func():
 		app.toggle("sound")
+		refresh.call())
+	mus.pressed.connect(func():
+		app.toggle("music")
 		refresh.call())
 	shake.pressed.connect(func():
 		app.toggle("reduced_shake")
 		refresh.call())
 	row.add_child(snd)
+	row.add_child(mus)
 	row.add_child(shake)
 
 # ---------- hit book ----------

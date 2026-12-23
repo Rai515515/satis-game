@@ -93,7 +93,7 @@ func step(dt: float) -> void:
 func _buffalo(r: Dictionary, t: float) -> void:
 	if _once(r, "in", 0.0):
 		_model(r, "buffalo", Vector3(0, 0, -5.0))
-		sfx.play("moo", 2.0, 1.0)
+		sfx.play("stampede", 2.0, 1.0)
 	var n: Node3D = r.node
 	if t < 1.1:
 		n.position.z = -3.2 + sin(t * 30.0) * 0.02
@@ -117,7 +117,7 @@ func _buffalo(r: Dictionary, t: float) -> void:
 func _giant_slipper(r: Dictionary, t: float) -> void:
 	if _once(r, "in", 0.0):
 		_model(r, "giant_slipper", Vector3(0, 4.5, 0.1), 1.9)
-		sfx.play("whoosh", 0.0, 0.5)
+		sfx.play("bigwhoosh")
 		guy.set_face("shocked", 1.4)
 	var n: Node3D = r.node
 	if t < 1.0:
@@ -136,7 +136,7 @@ func _giant_slipper(r: Dictionary, t: float) -> void:
 func _fridge(r: Dictionary, t: float) -> void:
 	if _once(r, "in", 0.0):
 		_model(r, "fridge", Vector3(0, 5.0, -0.1))
-		sfx.play("whoosh", 0.0, 0.45)
+		sfx.play("bigwhoosh")
 		guy.set_face("shocked", 1.3)
 	var n: Node3D = r.node
 	if t < 1.2:
@@ -211,7 +211,7 @@ func _hand_flick(r: Dictionary, t: float) -> void:
 func _tv_swallow(r: Dictionary, t: float) -> void:
 	if _once(r, "in", 0.0):
 		_model(r, "tv", Vector3(0, -1.4, -0.95), 0.95)
-		sfx.play("rise", -3.0, 0.7)
+		sfx.play("wood")
 	var n: Node3D = r.node
 	if t < 0.7:
 		n.position.y = lerpf(-1.4, 1.16, t / 0.7)
@@ -233,12 +233,12 @@ func _tv_swallow(r: Dictionary, t: float) -> void:
 		guy.capture(Vector3(0, lerpf(1.2, 1.05, k), lerpf(0.0, -0.5, k * k)), lerpf(1.0, 0.3, k), Vector3(0, k * 6.28 * 2.0, 0))
 	if _once(r, "gulp", 1.7):
 		guy.set_face("dizzy", 1.0)
-		sfx.play("pop", 4.0, 0.5)
+		sfx.play("bubble", 2.0, 0.8)
 		_boom(Vector3(0, 1.0, -0.6), "boing", Color("7de3ff"))
 	if t > 1.7 and t < 2.7:
 		guy.capture(Vector3(sin(t * 6.0) * 0.4, 1.1 + sin(t * 9.0) * 0.12, -0.42), 0.34, Vector3(0, 0, sin(t * 5.0)))
 	if _once(r, "burp", 2.75):
-		sfx.play("moo", 2.0, 0.6)
+		sfx.play("burp", 2.0)
 		guy.let_go(Vector3(0, 1.2, -0.3), Vector3(0, 2.5, 3.0))
 
 func _bed_launch(r: Dictionary, t: float) -> void:
@@ -323,7 +323,7 @@ func _ladle(r: Dictionary, t: float) -> void:
 		add_child(hub)
 		hub.position = Vector3(4.0, 0.6, 0.1)
 		r.node = hub
-		sfx.play("bong", -3.0, 0.6)
+		sfx.play("pot")
 	var n: Node3D = r.node
 	if t < 0.8:
 		var k := smoothstep(0.0, 0.8, t)
@@ -346,4 +346,4 @@ func _ladle(r: Dictionary, t: float) -> void:
 		else:
 			guy.knock(Vector3(0.3, 0.3, 0), Vector3(-2.0, 7.0, 0.5))
 		sfx.play("boing", 2.0, 0.7)
-		_boom(Vector3(0, 1.0, 0.3), "bong", Color("f29b38"))
+		_boom(Vector3(0, 1.0, 0.3), "pot", Color("f29b38"))

@@ -189,12 +189,12 @@ func show_start() -> void:
 
 func show_menu() -> void:
 	screen_name = "menu"
-	sfx.play("pop", -4.0)
+	sfx.play("tap")
 	_idle_world()
 	ui.show_menu(scenes)
 
 func play_scene(scene: Dictionary) -> void:
-	sfx.play("pop", -4.0)
+	sfx.play("tap")
 	if scene.error != "":
 		screen_name = "error"
 		ui.show_error(scene.error)
@@ -218,10 +218,10 @@ func toggle(key: String) -> void:
 	save.data[key] = not save.data[key]
 	save.write()
 	sfx.enabled = save.data.sound
-	if not sfx.enabled:
-		music.stop()
+	if not (save.data.sound and save.data.music):
+		music.hush()
 	fx.reduced_shake = save.data.reduced_shake
-	sfx.play("pop")
+	sfx.play("tap")
 
 func share_card(r: Dictionary) -> void:
 	var image: Image = null

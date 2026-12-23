@@ -104,7 +104,7 @@ func _next_line() -> void:
 	var line: Dictionary = data.intro[intro_i]
 	intro_t = minf(1.9, T.INTRO_MAX / data.intro.size())
 	app.ui.say(line.who, line.text, intro_t + 0.1)
-	app.sfx.play("pop", -4.0, 1.3 if line.who == "girl" else 0.8)
+	app.sfx.play("talk", 0.0, 1.2 if line.who == "girl" else 0.85)
 	app.guy.pose = "phone" if line.who == "girl" else "taunt"
 	if line.who == "girl":
 		app.girl.play("talk")
@@ -194,7 +194,9 @@ func finish() -> void:
 		"percent": int(round(bar)), "stars": stars_won, "hits": found.size(), "new": found_new,
 		"combos": combos_new, "title": titles[mini(stars_won, titles.size() - 1)],
 		"scene": data.title})
-	app.sfx.play("fanfare" if stars_won > 0 else "moo", -3.0, 1.0)
+	app.sfx.play("fanfare" if stars_won > 0 else "failbig")
+	if stars_won == 3:
+		app.sfx.play("applause")
 
 func process(delta: float, dt: float) -> void:
 	clock += delta
@@ -261,7 +263,7 @@ func _process_fight(delta: float, dt: float) -> void:
 		taunt(data.event, 2.2)
 		app.ui.banner("FURIOUS! x2", Color("ff4f4f"), 0.9)
 		app.ui.flash(Color("ff4f4f"), 0.4)
-		app.sfx.play("rise", -2.0, 1.2)
+		app.sfx.play("thunder", -4.0, 1.2)
 
 func press_move(i: int) -> void:
 	if state != "fight" or cool[i] > 0.0 or app.moves.running() or not app.guy.pins.is_empty():
@@ -292,7 +294,7 @@ func _k() -> float:
 
 func pointer_down(p: Vector2) -> void:
 	if state == "intro":
-		app.sfx.play("pop", -8.0)
+		app.sfx.play("tap")
 		if clock > 0.25:
 			begin_fight()
 		return
@@ -343,7 +345,7 @@ func pointer_move(p: Vector2) -> void:
 			pointer.depth = -app.camera.to_local(pointer.hit.point).z
 			app.girl.charge(0.0)
 			app.guy.grab(pointer.hit.point)
-			app.sfx.play("grunt")
+			app.sfx.play("stretch")
 		elif pointer.prop.is_empty() and far > T.SWIPE_PIXELS:
 			pointer.mode = "swipe"
 			app.girl.charge(0.0)
@@ -407,7 +409,7 @@ func _process_pointer() -> void:
 			app.girl.charge(clampf((held - T.GRAB_HOLD) / (T.CHARGE_HOLD - T.GRAB_HOLD), 0.05, 1.0))
 		if held >= T.CHARGE_HOLD and not pointer.has("ready"):
 			pointer.ready = true
-			app.sfx.play("ding", -6.0, 1.2)
+			app.sfx.play("pop", 0.0, 1.2)
 			app.ui.pop(pointer.pos, "", Color("fff6a8"), 45.0)
 	elif pointer.mode == "carry":
 		var at := _at_depth(pointer.pos, 1.85)
@@ -579,7 +581,7 @@ func _prop_effect(prop: Dictionary, hit: Dictionary, color: Color) -> void:
 		"confetti":
 			app.fx.confetti(head + Vector3(0, 0.2, 0.2), 26)
 		"pop":
-			app.sfx.play("pop", 5.0, 0.7)
+			app.sfx.play("balloon", 2.0)
 			app.props.shatter(prop)
 			g.set_face("scared", 1.0)
 			g.do_act("scared", 0.7)
@@ -588,7 +590,7 @@ func _prop_effect(prop: Dictionary, hit: Dictionary, color: Color) -> void:
 			g.do_act("flail", 1.6)
 			g.set_face("shocked", 1.6)
 			app.fx.burst(head + Vector3(0, 0.1, 0.35), Color("ff8a3d"), 14, 1.8, 0.06, -1.5, 0.6)
-			app.sfx.play("whistle", -2.0, 1.3)
+			app.sfx.play("steam", 2.0)
 		"scare":
 			g.set_face("scared", 1.2)
 			g.ruin_hair(0.5)
@@ -659,7 +661,7 @@ func move_landed(type: String, strength: float, word: String, at: Vector3) -> vo
 func twist_win(id: String, word: String, points: float) -> void:
 	_record("twist_" + id)
 	app.ui.banner(word, Color("22b5a5"), 0.8)
-	app.sfx.play("combo", 0.0, 1.2)
+	app.sfx.play("win")
 	_add(points)
 
 # He got away with it.
@@ -667,7 +669,7 @@ func lose(points: float, word: String) -> void:
 	if bar < 100.0:
 		bar = maxf(0.0, bar - points)
 	app.ui.banner(word, Color("9fb0c4"), 0.7)
-	app.sfx.play("moo", -6.0, 1.2)
+	app.sfx.play("fail", -3.0)
 
 func drain(points: float) -> void:
 	if bar < 100.0:
@@ -686,7 +688,6 @@ func _land(hit: Dictionary, id: String, kind: String, strength: float, sound: St
 	if sound != "":
 		app.sfx.play(sound)
 	if strong:
-		app.sfx.play("grunt", -4.0)
 		app.guy.ruin_hair(0.12)
 		if hit.zone == "head" and kind != "move":
 			app.guy.add_lump()
@@ -732,14 +733,15 @@ func _score(id: String, kind: String, hit := {}) -> void:
 				app.save.data.combos[c.id] = true
 				combos_new.append(c.id)
 				app.ui.banner("SECRET: " + c.name, Color("8f6bff"))
-				app.sfx.play("fanfare", -4.0, 1.2)
+				app.sfx.play("twinkle")
+				app.sfx.play("win")
 	_add(points)
 
 func _add(points: float) -> void:
 	var was := bar
 	bar = minf(100.0, bar + points)
 	if was < 100.0 and bar >= 100.0:
-		app.sfx.play("ding", 2.0, 1.0)
+		app.sfx.play("ready")
 
 # He is back on his feet: say something silly.
 func got_up() -> void:

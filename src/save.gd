@@ -4,7 +4,7 @@ extends RefCounted
 const PATH := "user://save.json"
 
 var path := PATH
-var data := {"sound": true, "reduced_shake": false, "stars": {}, "hits": {}, "combos": {}}
+var data := {"sound": true, "music": true, "reduced_shake": false, "stars": {}, "hits": {}, "combos": {}}
 
 func load_save() -> void:
 	if not FileAccess.file_exists(path):

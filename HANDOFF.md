@@ -1,4 +1,4 @@
-# Handoff - version v2.0
+# Handoff - version v2.1
 
 Live link: https://rai515515.github.io/satis-game/
 Specs: docs/SPEC.md, then docs/SPEC_V2.md. Repo: `Rai515515/satis-game`. Art came from branch `art`, now in main.
@@ -21,5 +21,6 @@ Specs: docs/SPEC.md, then docs/SPEC_V2.md. Repo: `Rai515515/satis-game`. Art cam
 - src/tuning.gd: feel and score numbers. data/scenes/*.json: one scene each. data/combos.json: secrets.
 - src/guy.gd body, poses, faces, things stuck to him. src/girl.gd her and her hands.
 - src/prop_table.gd the props and what each does. src/moves.gd scene buttons. src/twists.gd scene rules. src/specials.gd big attacks.
-- src/game.gd round, gestures, hits, score. src/main.gd world and screens. src/music.gd, src/sfx.gd sound made in code.
+- src/game.gd round, gestures, hits, score. src/main.gd world and screens. src/sfx.gd plays assets/sounds, src/music.gd plays tunes from the m_* notes.
+- Sounds are recordings from two CC0 (public domain) packs: Wyzowl SFX Kit and Kenney. tools/build_sounds.py mixes them; change its list to swap a sound.
 - New scene: copy a JSON in data/scenes and reuse existing props, moves, twist and special. No code.

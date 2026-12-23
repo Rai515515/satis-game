@@ -18,8 +18,11 @@ const REDUCED_SHAKE := 0.15       # multiplier when "less shake" is on
 const SQUASH_LIGHT := 0.22
 const SQUASH_STRONG := 0.45
 # Sound pitch randomness
-const PITCH_MIN := 0.85
-const PITCH_MAX := 1.18
+const PITCH_MIN := 0.95
+const PITCH_MAX := 1.06
+# Loudness of everything (0 = full, -6 = half)
+const SOUND_DB := -3.0
+const MUSIC_DB := -15.0
 
 # Gestures
 const SWIPE_PIXELS := 40.0        # finger travel (at 720 wide) that makes a swipe
