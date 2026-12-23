@@ -2,17 +2,22 @@
 
 Generated 2026-12-23 from a re-import of every file. Units metres, Y up, characters face +Z, `_l` = negative X.
 
-Total size: 6.27 MB (51 files). Budget: 12 MB for everything.
+Total size: 7.73 MB (67 files). Budget: 12 MB for everything.
 
 | File | Size | Triangles | Objects | Texture | Size (m) | Bones | Shape keys | Animations |
 |---|---|---|---|---|---|---|---|---|
+| alarm_clock.glb | 57 KB | 756 | alarm_clock | 512x512 | 0.19 x 0.079 x 0.237 | 0 | - | - |
 | baguette.glb | 37 KB | 628 | baguette | 512x512 | 0.679 x 0.084 x 0.086 | 0 | - | - |
 | balloon.glb | 34 KB | 416 | balloon | 512x512 | 0.4 x 0.4 x 1.044 | 0 | - | - |
+| blanket.glb | 78 KB | 784 | blanket | 512x512 | 0.624 x 0.48 x 0.21 | 0 | - | - |
 | blue_tick.glb | 28 KB | 200 | blue_tick | 512x512 | 0.333 x 0.048 x 0.193 | 0 | - | - |
 | cake.glb | 88 KB | 1264 | cake | 512x512 | 0.46 x 0.46 x 0.327 | 0 | - | - |
 | clapperboard.glb | 35 KB | 392 | clapperboard | 512x512 | 0.31 x 0.031 x 0.337 | 0 | - | - |
+| clothes_peg.glb | 34 KB | 312 | clothes_peg | 512x512 | 0.02 x 0.052 x 0.119 | 0 | - | - |
 | cushion.glb | 44 KB | 576 | cushion | 512x512 | 0.447 x 0.447 x 0.157 | 0 | - | - |
+| detergent.glb | 48 KB | 620 | detergent | 512x512 | 0.177 x 0.107 x 0.34 | 0 | - | - |
 | dough.glb | 52 KB | 644 | dough | 512x512 | 0.236 x 0.22 x 0.12 | 0 | - | - |
+| dye_bucket.glb | 40 KB | 428 | dye_bucket | 512x512 | 0.348 x 0.34 x 0.426 | 0 | - | - |
 | emoji_ball.glb | 51 KB | 812 | emoji_ball | 512x512 | 0.295 x 0.3 x 0.3 | 0 | - | - |
 | face_mask.glb | 45 KB | 528 | face_mask | 512x512 | 0.338 x 0.245 x 0.14 | 0 | - | - |
 | film_reel.glb | 51 KB | 588 | film_reel | 512x512 | 0.49 x 0.062 x 0.32 | 0 | - | - |
@@ -25,26 +30,33 @@ Total size: 6.27 MB (51 files). Budget: 12 MB for everything.
 | guy.glb | 1000 KB | 11092 | guy | 1024x1024 | - | 18 | smug, shocked, squashed, dizzy, fake_sorry, pain_funny, scared, proud, asleep, blink, mouth_open, cheeks_puffed | - |
 | hair_dryer.glb | 44 KB | 548 | hair_dryer | 512x512 | 0.348 x 0.138 x 0.337 | 0 | - | - |
 | hairbrush.glb | 60 KB | 836 | hairbrush | 512x512 | 0.345 x 0.14 x 0.055 | 0 | - | - |
+| hanger.glb | 38 KB | 156 | hanger | 512x512 | 0.41 x 0.014 x 0.241 | 0 | - | - |
 | incense_holder.glb | 33 KB | 424 | incense_holder | 512x512 | 0.26 x 0.05 x 0.272 | 0 | - | - |
 | ketchup_bottle.glb | 31 KB | 288 | ketchup_bottle | 512x512 | 0.084 x 0.089 x 0.228 | 0 | - | - |
 | keyboard.glb | 119 KB | 1296 | keyboard | 512x512 | 0.9 x 0.365 x 0.083 | 0 | - | - |
+| laundry_basket.glb | 85 KB | 1180 | laundry_basket | 512x512 | 0.49 x 0.49 x 0.36 | 0 | - | - |
 | lipstick.glb | 31 KB | 268 | lipstick | 512x512 | 0.106 x 0.048 x 0.15 | 0 | - | - |
+| megaphone.glb | 37 KB | 408 | megaphone | 512x512 | 0.297 x 0.201 x 0.242 | 0 | - | - |
 | party_hat.glb | 49 KB | 376 | party_hat | 512x512 | 0.221 x 0.221 x 0.287 | 0 | - | - |
 | party_popper.glb | 40 KB | 320 | party_popper | 512x512 | 0.11 x 0.109 x 0.27 | 0 | - | - |
+| pillow.glb | 26 KB | 200 | pillow | 512x512 | 0.5 x 0.325 x 0.14 | 0 | - | - |
 | pinata_stick.glb | 17 KB | 76 | pinata_stick | 512x512 | 0.9 x 0.04 x 0.179 | 0 | - | - |
 | pizza_box.glb | 50 KB | 688 | pizza_box | 512x512 | 0.4 x 0.547 x 0.349 | 0 | - | - |
 | popcorn.glb | 102 KB | 1024 | popcorn | 512x512 | 0.22 x 0.22 x 0.319 | 0 | - | - |
 | powder_puff.glb | 58 KB | 572 | powder_puff | 512x512 | 0.177 x 0.18 x 0.123 | 0 | - | - |
 | remote.glb | 57 KB | 640 | remote | 512x512 | 0.06 x 0.2 x 0.038 | 0 | - | - |
 | rolling_pin.glb | 38 KB | 408 | rolling_pin | 512x512 | 0.538 x 0.064 x 0.064 | 0 | - | - |
+| room_bedroom_morning.glb | 209 KB | 2696 | room_bedroom_morning | 1024x1024 | - | 0 | - | - |
 | room_chat.glb | 262 KB | 4560 | room_chat | 1024x1024 | - | 0 | - | - |
 | room_cinema.glb | 395 KB | 8108 | room_cinema | 1024x1024 | - | 0 | - | - |
 | room_kitchen_night.glb | 276 KB | 4456 | room_kitchen_night | 1024x1024 | - | 0 | - | - |
 | room_party.glb | 318 KB | 4218 | room_party | 1024x1024 | - | 0 | - | - |
+| room_rooftop_laundry.glb | 470 KB | 7708 | room_rooftop_laundry | 1024x1024 | - | 0 | - | - |
 | room_salon.glb | 368 KB | 5708 | room_salon | 1024x1024 | - | 0 | - | - |
 | room_yoga.glb | 314 KB | 5140 | room_yoga | 1024x1024 | - | 0 | - | - |
 | shampoo.glb | 36 KB | 428 | shampoo | 512x512 | 0.12 x 0.114 x 0.315 | 0 | - | - |
 | singing_bowl.glb | 41 KB | 440 | singing_bowl | 512x512 | 0.336 x 0.306 x 0.105 | 0 | - | - |
+| smelly_sock.glb | 103 KB | 852 | smelly_sock | 512x512 | 0.273 x 0.098 x 0.395 | 0 | - | - |
 | soda_cup.glb | 47 KB | 272 | soda_cup | 512x512 | 0.14 x 0.14 x 0.338 | 0 | - | - |
 | stress_ball.glb | 38 KB | 410 | stress_ball | 512x512 | 0.09 x 0.093 x 0.08 | 0 | - | - |
 | toaster.glb | 44 KB | 756 | toaster | 512x512 | 0.31 x 0.19 x 0.245 | 0 | - | - |
@@ -56,6 +68,10 @@ Total size: 6.27 MB (51 files). Budget: 12 MB for everything.
 | wall_break_04.glb | 52 KB | 828 | wall_break_04 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | wall_break_05.glb | 70 KB | 1076 | wall_break_05 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
 | wall_break_06.glb | 58 KB | 1292 | wall_break_06 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| wall_break_07.glb | 70 KB | 1032 | wall_break_07 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| wall_break_08.glb | 41 KB | 624 | wall_break_08 | 512x512 | 2.0 x 0.15 x 2.2 | 0 | - | - |
+| water_jug.glb | 40 KB | 492 | water_jug | 512x512 | 0.218 x 0.158 x 0.276 | 0 | - | - |
+| wet_towel.glb | 48 KB | 508 | wet_towel | 512x512 | 0.5 x 0.37 x 0.125 | 0 | - | - |
 | yoga_mat.glb | 27 KB | 420 | yoga_mat | 512x512 | 1.69 x 0.62 x 0.179 | 0 | - | - |
 
 ## Characters
