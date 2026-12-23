@@ -1,53 +1,70 @@
 {
-  "id": "scene08",
-  "order": 8,
-  "title": "Pink Dress",
-  "goof": "He washed her white dress with red socks.",
-  "theme": {
-    "wall": "c2f0f0",
-    "floor": "c7956a",
-    "accent": "ff6fa5",
-    "sky": "aee8ff"
+ "id": "scene08",
+ "order": 8,
+ "title": "Pink Dress",
+ "goof": "He washed her white dress with red socks.",
+ "room": "room_rooftop_laundry",
+ "wall": "wall_break_08",
+ "theme": {
+  "wall": "f0dfc4"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "My white dress... is PINK."
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "My white dress... is PINK."
-    },
-    {
-      "who": "guy",
-      "text": "Surprise colour!"
-    },
-    {
-      "who": "girl",
-      "text": "Your turn for a wash."
-    }
-  ],
-  "retorts": [
-    "Pink suits you!",
-    "The socks started it.",
-    "It's limited edition now.",
-    "I used soap! Once.",
-    "Now we match... somehow.",
-    "Laundry is an art."
-  ],
-  "props": [
-    "water_bucket",
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper"
-  ],
-  "special": [
-    "washing_machine"
-  ],
-  "end_titles": [
-    "Deep Cleaned",
-    "Colour Fast",
-    "Spin Cycle Survivor",
-    "Washed And Wrung"
-  ]
+  {
+   "who": "guy",
+   "text": "Surprise! New dress!"
+  },
+  {
+   "who": "girl",
+   "text": "Your turn for a wash."
+  }
+ ],
+ "retorts": [
+  "Pink is your colour!",
+  "The socks started it.",
+  "It's limited edition now!",
+  "I used soap! Once.",
+  "The label was in washing language.",
+  "Now it's a doll dress!"
+ ],
+ "her_lines": [
+  "Gentle cycle? NO.",
+  "Rinse! Repeat!",
+  "Now YOU'RE pink.",
+  "Hang in there."
+ ],
+ "event": "I also shrank your favourite top.",
+ "props": [
+  "wet_towel",
+  "clothes_peg",
+  "detergent",
+  "laundry_basket",
+  "hanger",
+  "dye_bucket"
+ ],
+ "prop_lines": {
+  "wet_towel": "Locker room rules?!",
+  "clothes_peg": "By dose! By DOSE!",
+  "detergent": "I'm so fresh.",
+  "laundry_basket": "Who turned off the lights?",
+  "hanger": "Now I have a hang-up!",
+  "dye_bucket": "I'm a grape now."
+ },
+ "moves": [
+  "peg_clip",
+  "line_swing"
+ ],
+ "twist": "pink",
+ "special": [
+  "washing_machine"
+ ],
+ "end_titles": [
+  "Barely Rinsed",
+  "Colour Bleeding",
+  "Spin Cycle Survivor",
+  "Washed, Wrung And Pink"
+ ]
 }

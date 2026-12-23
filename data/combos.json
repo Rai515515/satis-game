@@ -1,14 +1,250 @@
 [
-  {"id": "double_tap", "name": "Double Tap", "hint": "Two on the head, then one in the middle.", "steps": ["slap_head", "slap_head", "slap_belly"]},
-  {"id": "kitchen", "name": "Kitchen Rage", "hint": "Cookware first. Fruit after.", "steps": ["throw_frying_pan", "throw_watermelon"]},
-  {"id": "bedtime", "name": "Bedtime Story", "hint": "Something soft, then something to read.", "steps": ["throw_pillow", "throw_newspaper"]},
-  {"id": "monsoon", "name": "Monsoon", "hint": "Water him, then pot him like a plant.", "steps": ["throw_water_bucket", "throw_flower_pot"]},
-  {"id": "classic", "name": "The Classic", "hint": "The oldest weapon, then a slap.", "steps": ["throw_slipper", "slap_*"]},
-  {"id": "ping_pong", "name": "Ping Pong", "hint": "Left. Right. Left.", "steps": ["swipe_left", "swipe_right", "swipe_left"]},
-  {"id": "yo_yo", "name": "Yo-Yo", "hint": "Send him up, bring him down.", "steps": ["fling_up", "fling_down"]},
-  {"id": "timber", "name": "Timber!", "hint": "Legs first, then the big finish.", "steps": ["slap_leg", "slap_leg", "punch_*"]},
-  {"id": "tickle", "name": "Tickle Attack", "hint": "Foot, belly, hand. Gently.", "steps": ["slap_foot", "slap_belly", "slap_hand"]},
-  {"id": "one_two", "name": "One Two", "hint": "Charge once, then charge again.", "steps": ["punch_head", "punch_body"]},
-  {"id": "interior", "name": "Interior Design", "hint": "Furnish him. Then add a plant.", "steps": ["throw_chair", "throw_flower_pot"]},
-  {"id": "full_combo", "name": "Grand Finale", "hint": "Punch, swipe, fling. No pauses.", "steps": ["punch_*", "swipe_*", "fling_*"]}
+ {
+  "id": "double_tap",
+  "name": "Double Tap",
+  "hint": "Two on the head, then one in the middle.",
+  "steps": [
+   "slap_head",
+   "slap_head",
+   "slap_belly"
+  ]
+ },
+ {
+  "id": "ping_pong",
+  "name": "Ping Pong",
+  "hint": "Left. Right. Left.",
+  "steps": [
+   "swipe_left",
+   "swipe_right",
+   "swipe_left"
+  ]
+ },
+ {
+  "id": "yo_yo",
+  "name": "Yo-Yo",
+  "hint": "Send him up, bring him down.",
+  "steps": [
+   "fling_up",
+   "fling_down"
+  ]
+ },
+ {
+  "id": "timber",
+  "name": "Timber!",
+  "hint": "Legs first, then the big finish.",
+  "steps": [
+   "slap_leg",
+   "slap_leg",
+   "punch_*"
+  ]
+ },
+ {
+  "id": "tickle",
+  "name": "Tickle Attack",
+  "hint": "Foot, belly, hand. Gently.",
+  "steps": [
+   "slap_foot",
+   "slap_belly",
+   "slap_hand"
+  ]
+ },
+ {
+  "id": "one_two",
+  "name": "One Two",
+  "hint": "Charge once, then charge again.",
+  "steps": [
+   "punch_head",
+   "punch_body"
+  ]
+ },
+ {
+  "id": "full_combo",
+  "name": "Grand Finale",
+  "hint": "Punch, swipe, fling. No pauses.",
+  "steps": [
+   "punch_*",
+   "swipe_*",
+   "fling_*"
+  ]
+ },
+ {
+  "id": "s1a",
+  "name": "Hot Yoga",
+  "hint": "Yoga: smoke first, then wrap him.",
+  "steps": [
+   "throw_incense_holder",
+   "move_mat_roll"
+  ]
+ },
+ {
+  "id": "s1b",
+  "name": "Sound Bath",
+  "hint": "Yoga: two bowls. One small, one big.",
+  "steps": [
+   "throw_singing_bowl",
+   "move_bowl_ring"
+  ]
+ },
+ {
+  "id": "s2a",
+  "name": "Surprise Party",
+  "hint": "Party: bang, then hat.",
+  "steps": [
+   "throw_party_popper",
+   "throw_party_hat"
+  ]
+ },
+ {
+  "id": "s2b",
+  "name": "Double Dessert",
+  "hint": "Party: cake. And then more cake.",
+  "steps": [
+   "throw_cake",
+   "move_cake_face"
+  ]
+ },
+ {
+  "id": "s3a",
+  "name": "Homemade Pizza",
+  "hint": "Kitchen: dough, then sauce.",
+  "steps": [
+   "throw_dough",
+   "throw_ketchup_bottle"
+  ]
+ },
+ {
+  "id": "s3b",
+  "name": "Bread Winner",
+  "hint": "Kitchen: French bread, then sliced bread.",
+  "steps": [
+   "throw_baguette",
+   "move_toast_fire"
+  ]
+ },
+ {
+  "id": "s4a",
+  "name": "Seen Zoned",
+  "hint": "Chat: ticks first, then shut the door.",
+  "steps": [
+   "throw_blue_tick",
+   "move_block_wall"
+  ]
+ },
+ {
+  "id": "s4b",
+  "name": "Still Typing",
+  "hint": "Chat: dots, then keys.",
+  "steps": [
+   "throw_typing_dots",
+   "throw_keyboard"
+  ]
+ },
+ {
+  "id": "s5a",
+  "name": "Spa Day",
+  "hint": "Salon: mask, then powder.",
+  "steps": [
+   "throw_face_mask",
+   "throw_powder_puff"
+  ]
+ },
+ {
+  "id": "s5b",
+  "name": "Wash And Blow",
+  "hint": "Salon: soap, then hot air.",
+  "steps": [
+   "throw_shampoo",
+   "move_dryer_blast"
+  ]
+ },
+ {
+  "id": "s6a",
+  "name": "Dinner And A Movie",
+  "hint": "Cinema: snack, then drink.",
+  "steps": [
+   "throw_popcorn",
+   "throw_soda_cup"
+  ]
+ },
+ {
+  "id": "s6b",
+  "name": "Directors Cut",
+  "hint": "Cinema: clap, then play it again.",
+  "steps": [
+   "throw_clapperboard",
+   "move_rewind_hit"
+  ]
+ },
+ {
+  "id": "s7a",
+  "name": "Rude Awakening",
+  "hint": "Bedroom: ring, then splash.",
+  "steps": [
+   "throw_alarm_clock",
+   "throw_water_jug"
+  ]
+ },
+ {
+  "id": "s7b",
+  "name": "Morning Person",
+  "hint": "Bedroom: smell it, then hear it.",
+  "steps": [
+   "throw_smelly_sock",
+   "move_mega_blast"
+  ]
+ },
+ {
+  "id": "s8a",
+  "name": "Full Service",
+  "hint": "Laundry: soap, then hang.",
+  "steps": [
+   "throw_detergent",
+   "move_line_swing"
+  ]
+ },
+ {
+  "id": "s8b",
+  "name": "Tie Dye",
+  "hint": "Laundry: clip him, then dye him.",
+  "steps": [
+   "throw_clothes_peg",
+   "throw_dye_bucket"
+  ]
+ },
+ {
+  "id": "s9a",
+  "name": "Extra Spicy",
+  "hint": "Indian kitchen: small and red, then the whole box.",
+  "steps": [
+   "throw_chilli",
+   "throw_masala_box"
+  ]
+ },
+ {
+  "id": "s9b",
+  "name": "Full Thali",
+  "hint": "Indian kitchen: one roti is never enough.",
+  "steps": [
+   "throw_roti",
+   "move_roti_slaps"
+  ]
+ },
+ {
+  "id": "s10a",
+  "name": "Bad Weather",
+  "hint": "Finale: get him wet, then call the storm.",
+  "steps": [
+   "throw_water_bucket",
+   "move_lightning_punch"
+  ]
+ },
+ {
+  "id": "s10b",
+  "name": "Recycling",
+  "hint": "Finale: take it off him, then give it back.",
+  "steps": [
+   "move_armour_rip",
+   "throw_pan_armour"
+  ]
+ }
 ]

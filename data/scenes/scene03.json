@@ -1,53 +1,70 @@
 {
-  "id": "scene03",
-  "order": 3,
-  "title": "The Last Slice",
-  "goof": "He ate her saved last slice.",
-  "theme": {
-    "wall": "bfe8c8",
-    "floor": "d29a62",
-    "accent": "ffb020",
-    "sky": "9fe0ff"
+ "id": "scene03",
+ "order": 3,
+ "title": "The Last Slice",
+ "goof": "He ate her saved last slice.",
+ "room": "room_kitchen_night",
+ "wall": "wall_break_03",
+ "theme": {
+  "wall": "3a5590"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Where is my last slice?"
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "Where is my last slice?"
-    },
-    {
-      "who": "guy",
-      "text": "It looked lonely."
-    },
-    {
-      "who": "girl",
-      "text": "It had my NAME on it."
-    }
-  ],
-  "retorts": [
-    "It was delicious, though.",
-    "I left you the box!",
-    "The crust is still... no.",
-    "I'll order more. Next week.",
-    "Technically it was old.",
-    "It called to me!"
-  ],
-  "props": [
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot"
-  ],
-  "special": [
-    "fridge"
-  ],
-  "end_titles": [
-    "Leftover Avenger",
-    "Slice of Justice",
-    "Cold Storage Champion",
-    "Never Touch My Food"
-  ]
+  {
+   "who": "guy",
+   "text": "It looked lonely."
+  },
+  {
+   "who": "girl",
+   "text": "It had my NAME on it."
+  }
+ ],
+ "retorts": [
+  "It was cold anyway.",
+  "I left you the box!",
+  "Sharing is caring?",
+  "You weren't even that hungry!",
+  "It called to me!",
+  "Burp. Sorry. Not sorry."
+ ],
+ "her_lines": [
+  "That was MINE.",
+  "Chew on this!",
+  "Kitchen's closed.",
+  "Extra cheese, extra pain."
+ ],
+ "event": "I also finished your ice cream.",
+ "props": [
+  "pizza_box",
+  "rolling_pin",
+  "ketchup_bottle",
+  "dough",
+  "baguette",
+  "toaster"
+ ],
+ "prop_lines": {
+  "pizza_box": "Is there any left in it?",
+  "rolling_pin": "I'm not dough!",
+  "ketchup_bottle": "Tell my mom... it's ketchup.",
+  "dough": "Mmf mmf mmf!",
+  "baguette": "Ow! In French!",
+  "toaster": "I'm toast."
+ },
+ "moves": [
+  "dough_head",
+  "toast_fire"
+ ],
+ "twist": "last_slice",
+ "special": [
+  "fridge"
+ ],
+ "end_titles": [
+  "Still Hungry",
+  "Crumb Collector",
+  "Slice Of Justice",
+  "Never Touch My Food"
+ ]
 }

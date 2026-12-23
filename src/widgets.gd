@@ -162,9 +162,11 @@ class Bubble extends PanelContainer:
 		time = seconds
 		visible = true
 	# Sit above a point on screen, staying inside the screen.
-	func place(anchor: Vector2, screen: Vector2) -> void:
+	var below := false      # hangs under the point, so his face and hat stay visible
+	func place(anchor: Vector2, screen: Vector2, under := false) -> void:
+		below = under
 		size = get_combined_minimum_size()
-		var at := Vector2(anchor.x - size.x / 2, anchor.y - size.y - 30)
+		var at := Vector2(anchor.x - size.x / 2, anchor.y + 30 if under else anchor.y - size.y - 30)
 		at.x = clampf(at.x, 14, maxf(14, screen.x - size.x - 14))
 		at.y = clampf(at.y, 185, screen.y - size.y - 200)
 		position = at
@@ -173,5 +175,66 @@ class Bubble extends PanelContainer:
 	func _draw() -> void:
 		var x := clampf(tail.x, 40, size.x - 40)
 		var p := PackedVector2Array([Vector2(x - 18, size.y - 5), Vector2(x, size.y + 24), Vector2(x + 18, size.y - 5)])
+		if below:
+			p = PackedVector2Array([Vector2(x - 18, 5), Vector2(x, -24), Vector2(x + 18, 5)])
 		draw_colored_polygon(p, Color.WHITE)
 		draw_polyline(p, Color("33202a"), 5.0, true)
+
+# Round-cornered button with a colour that fills back up while it recharges.
+class MoveButton extends Button:
+	var tint := Color.WHITE
+	var cool := 0.0:
+		set(v):
+			if v != cool:
+				cool = v
+				queue_redraw()
+	var words := ""
+	func _init(t: String, c: Color) -> void:
+		words = t
+		tint = c
+		focus_mode = Control.FOCUS_NONE
+		for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+			add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	func _draw() -> void:
+		var ready := cool <= 0.0
+		var down := 5.0 if is_pressed() and ready else 0.0
+		var r := Rect2(Vector2(0, down), size - Vector2(0, 8))
+		var s := StyleBoxFlat.new()
+		s.set_corner_radius_all(28)
+		s.bg_color = Color("8d8190")
+		s.shadow_color = Color(0.2, 0.1, 0.1, 0.35)
+		s.shadow_offset = Vector2(0, 7 - down)
+		s.shadow_size = 1
+		draw_style_box(s, r)
+		var fill := StyleBoxFlat.new()
+		fill.set_corner_radius_all(28)
+		fill.bg_color = tint if ready else tint.darkened(0.35)
+		var w := r.size.x * (1.0 - clampf(cool, 0.0, 1.0))
+		if w > 50.0:
+			draw_style_box(fill, Rect2(r.position, Vector2(w, r.size.y)))
+		var edge := StyleBoxFlat.new()
+		edge.draw_center = false
+		edge.set_corner_radius_all(28)
+		edge.set_border_width_all(6)
+		edge.border_color = Color("33202a")
+		draw_style_box(edge, r)
+		var f := ThemeDB.fallback_font
+		var fs := 36
+		var tw := f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if tw > size.x - 36:
+			fs = int(fs * (size.x - 36) / tw)
+			tw = f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - tw) / 2, r.position.y + r.size.y / 2 + fs * 0.35), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("33202a") if ready else Color(1, 1, 1, 0.75))
+
+class Film extends Control:
+	var t := 0.0
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.35, 0.6, 1.0, 0.18))
+		for i in 6:
+			var y := fmod(t * 260.0 + i * size.y / 6.0, size.y)
+			draw_rect(Rect2(0, y, size.x, 6 + i * 3), Color(1, 1, 1, 0.13))

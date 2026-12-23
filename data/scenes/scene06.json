@@ -1,53 +1,70 @@
 {
-  "id": "scene06",
-  "order": 6,
-  "title": "Spoiler",
-  "goof": "He spoiled the final episode.",
-  "theme": {
-    "wall": "ffb59a",
-    "floor": "7d5a48",
-    "accent": "3fa7d6",
-    "sky": "23305e"
+ "id": "scene06",
+ "order": 6,
+ "title": "Spoiler",
+ "goof": "He spoiled the final episode.",
+ "room": "room_cinema",
+ "wall": "wall_break_06",
+ "theme": {
+  "wall": "8f1f35"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "No spoilers. I watch tonight."
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "No spoilers. I watch tonight."
-    },
-    {
-      "who": "guy",
-      "text": "The butler did it!"
-    },
-    {
-      "who": "girl",
-      "text": "...you're IN the show now."
-    }
-  ],
-  "retorts": [
-    "He also dies twice!",
-    "It's not a spoiler if it's bad.",
-    "I only told you the ending.",
-    "The dog survives! Oh, oops.",
-    "Season two explains it.",
-    "You'd have guessed!"
-  ],
-  "props": [
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow",
-    "frying_pan"
-  ],
-  "special": [
-    "tv_swallow"
-  ],
-  "end_titles": [
-    "Spoiler Free Forever",
-    "Season Finale",
-    "Cancelled After One Episode",
-    "To Be Continued"
-  ]
+  {
+   "who": "guy",
+   "text": "So the butler did it..."
+  },
+  {
+   "who": "girl",
+   "text": "You're IN the show now."
+  }
+ ],
+ "retorts": [
+  "He also dies twice!",
+  "The book was better.",
+  "I only told you the ending.",
+  "Wait for the last scene...",
+  "It's not a spoiler if it's bad.",
+  "You'd have guessed!"
+ ],
+ "her_lines": [
+  "And... ACTION!",
+  "Plot twist!",
+  "Cut! Do it again.",
+  "Here's how it ends."
+ ],
+ "event": "And the sequel? She marries the villain.",
+ "props": [
+  "popcorn",
+  "soda_cup",
+  "glasses_3d",
+  "remote",
+  "film_reel",
+  "clapperboard"
+ ],
+ "prop_lines": {
+  "popcorn": "Salted or caramel?",
+  "soda_cup": "It's in my EYE!",
+  "glasses_3d": "Whoa. Your anger is in 3D.",
+  "remote": "Volume down! Volume down!",
+  "film_reel": "I've been framed!",
+  "clapperboard": "Do I get paid for this take?"
+ },
+ "moves": [
+  "pause_air",
+  "rewind_hit"
+ ],
+ "twist": "spoiler",
+ "special": [
+  "tv_swallow"
+ ],
+ "end_titles": [
+  "Cancelled After One Episode",
+  "To Be Continued",
+  "Season Finale",
+  "Spoiler Free Forever"
+ ]
 }

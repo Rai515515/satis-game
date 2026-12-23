@@ -2,7 +2,10 @@
 extends RefCounted
 
 const DIR := "res://data/scenes"
-const Props := preload("res://src/props.gd")
+const Table := preload("res://src/prop_table.gd")
+const Moves := preload("res://src/moves.gd")
+const Twists := preload("res://src/twists.gd")
+const M := preload("res://src/models.gd")
 const Specials := preload("res://src/specials.gd")
 
 static func load_all(dir := DIR) -> Array:
@@ -38,25 +41,35 @@ static func load_one(path: String) -> Dictionary:
 static func check(s) -> String:
 	if not s is Dictionary:
 		return "the file must be one { ... } block"
-	for key in ["id", "title", "goof"]:
+	for key in ["id", "title", "goof", "room", "wall", "twist", "event"]:
 		if not s.get(key) is String:
 			return "needs text for \"%s\"" % key
 	for key in ["order"]:
 		if not s.get(key) is float:
 			return "needs a number for \"%s\"" % key
-	for key in ["intro", "retorts", "props", "special", "end_titles"]:
+	for key in ["intro", "retorts", "props", "moves", "special", "end_titles", "her_lines"]:
 		if not s.get(key) is Array or s[key].is_empty():
 			return "needs a non-empty list \"%s\"" % key
 	for line in s.intro:
 		if not line is Dictionary or not line.get("who") is String or not line.get("text") is String:
 			return "each intro line needs \"who\" and \"text\""
 	for p in s.props:
-		if not Props.KINDS.has(p):
+		if not Table.KINDS.has(p):
 			return "unknown prop \"%s\"" % str(p)
 	for sp in s.special:
 		if not Specials.LIST.has(sp):
 			return "unknown special \"%s\"" % str(sp)
-	for key in ["retorts", "end_titles"]:
+	for m in s.moves:
+		if not Moves.LIST.has(m):
+			return "unknown move \"%s\"" % str(m)
+	if not Twists.LIST.has(s.twist):
+		return "unknown twist \"%s\"" % s.twist
+	for model in [s.room, s.wall]:
+		if not M.exists(model):
+			return "no model called \"%s\"" % model
+	if not s.get("prop_lines") is Dictionary:
+		return "needs a \"prop_lines\" block"
+	for key in ["retorts", "end_titles", "her_lines"]:
 		for v in s[key]:
 			if not v is String:
 				return "\"%s\" must hold only text" % key

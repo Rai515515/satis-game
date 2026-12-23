@@ -59,6 +59,11 @@ func burst(pos: Vector3, color: Color, count: int, speed := 2.0, size := 0.035, 
 		var dir := Vector3(randf_range(-1, 1), randf_range(-0.3, 1.2), randf_range(-0.6, 1)).normalized()
 		_bits.append({"n": mi, "v": dir * speed * randf_range(0.5, 1.3), "g": gravity, "life": life * randf_range(0.7, 1.2)})
 
+func confetti(at: Vector3, count: int) -> void:
+	var colors := ["ff4f79", "ffd23f", "3f9cff", "55b944", "b79cff"]
+	for i in 5:
+		burst(at, Color(colors[i]), int(count / 5.0), 2.6, 0.045, 2.5, 1.5)
+
 func step(dt: float) -> void:
 	for i in range(_bits.size() - 1, -1, -1):
 		var b: Dictionary = _bits[i]

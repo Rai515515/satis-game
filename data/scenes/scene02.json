@@ -1,53 +1,70 @@
 {
-  "id": "scene02",
-  "order": 2,
-  "title": "The Gift",
-  "goof": "Her birthday gift is a used charger.",
-  "theme": {
-    "wall": "ffc2d6",
-    "floor": "b97a4f",
-    "accent": "8f6bff",
-    "sky": "ffd9a0"
+ "id": "scene02",
+ "order": 2,
+ "title": "The Gift",
+ "goof": "Her birthday gift is a used charger.",
+ "room": "room_party",
+ "wall": "wall_break_02",
+ "theme": {
+  "wall": "ffd9e6"
+ },
+ "intro": [
+  {
+   "who": "guy",
+   "text": "Happy birthday! A charger!"
   },
-  "intro": [
-    {
-      "who": "guy",
-      "text": "Happy birthday! It's a charger."
-    },
-    {
-      "who": "girl",
-      "text": "It has your name on it."
-    },
-    {
-      "who": "guy",
-      "text": "Barely used!"
-    }
-  ],
-  "retorts": [
-    "It's vintage!",
-    "It charges... sometimes.",
-    "The thought counts!",
-    "I wrapped it myself. In a bag.",
-    "There's no receipt, sorry.",
-    "It's 5 watts of love!"
-  ],
-  "props": [
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper"
-  ],
-  "special": [
-    "giant_slipper"
-  ],
-  "end_titles": [
-    "Gift Returned",
-    "No Exchange Policy",
-    "Fully Discharged",
-    "Best Present Ever (for her)"
-  ]
+  {
+   "who": "girl",
+   "text": "It has your gym's name on it."
+  },
+  {
+   "who": "guy",
+   "text": "Barely used!"
+  }
+ ],
+ "retorts": [
+  "It's vintage!",
+  "It charges... sometimes.",
+  "I kept the bill. For me.",
+  "Next year: the cable!",
+  "It's 5 watts of love!",
+  "You said no big gifts!"
+ ],
+ "her_lines": [
+  "Here's YOUR gift.",
+  "Many happy returns!",
+  "Make a wish. Quickly.",
+  "Surprise!"
+ ],
+ "event": "My ex loved that charger!",
+ "props": [
+  "cake",
+  "party_popper",
+  "gift_box",
+  "balloon",
+  "pinata_stick",
+  "party_hat"
+ ],
+ "prop_lines": {
+  "cake": "Mmm. Is it eggless?",
+  "party_popper": "MY EARS!",
+  "gift_box": "Is it a charger?",
+  "balloon": "AAH! Oh. Balloon.",
+  "pinata_stick": "I'm not a pinata! ...Am I?",
+  "party_hat": "I do look good, though."
+ },
+ "moves": [
+  "cake_face",
+  "balloon_lift"
+ ],
+ "twist": "pinata",
+ "special": [
+  "giant_slipper"
+ ],
+ "end_titles": [
+  "No Refunds",
+  "Gift Returned",
+  "Fully Discharged",
+  "Best Present Ever (For Her)"
+ ]
 }

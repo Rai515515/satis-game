@@ -1,53 +1,70 @@
 {
-  "id": "scene05",
-  "order": 5,
-  "title": "You Look Tired",
-  "goof": "He said she looks tired.",
-  "theme": {
-    "wall": "c9b6ff",
-    "floor": "8f6a5a",
-    "accent": "ffd23f",
-    "sky": "3b4a9a"
+ "id": "scene05",
+ "order": 5,
+ "title": "You Look Tired",
+ "goof": "He said she looks tired.",
+ "room": "room_salon",
+ "wall": "wall_break_05",
+ "theme": {
+  "wall": "ffc4dc"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Two hours. How do I look?"
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "Ready! How do I look?"
-    },
-    {
-      "who": "guy",
-      "text": "Honestly? Tired."
-    },
-    {
-      "who": "girl",
-      "text": "You'll look FAR."
-    }
-  ],
-  "retorts": [
-    "Tired in a cute way!",
-    "I mean sleepy-pretty!",
-    "Did you nap? Asking nicely.",
-    "I can see my house from up there.",
-    "Is it me? Am I tired?",
-    "Wow, very awake punch."
-  ],
-  "props": [
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair"
-  ],
-  "special": [
-    "hand_flick"
-  ],
-  "end_titles": [
-    "Wide Awake",
-    "Sent To Orbit",
-    "Refreshed And Dangerous",
-    "Energy Level: 100"
-  ]
+  {
+   "who": "guy",
+   "text": "Honestly? Tired."
+  },
+  {
+   "who": "girl",
+   "text": "Sit. YOUR turn."
+  }
+ ],
+ "retorts": [
+  "Tired in a cute way!",
+  "I meant sleepy-pretty!",
+  "You look better blurry!",
+  "Natural look, is it?",
+  "Not the hair! It took me one minute.",
+  "Is this waterproof?"
+ ],
+ "her_lines": [
+  "Beauty is pain.",
+  "Hold still, gorgeous.",
+  "This is your colour!",
+  "Who looks tired NOW?"
+ ],
+ "event": "Did you do that to your hair on purpose?",
+ "props": [
+  "hair_dryer",
+  "lipstick",
+  "powder_puff",
+  "face_mask",
+  "hairbrush",
+  "shampoo"
+ ],
+ "prop_lines": {
+  "hair_dryer": "My hair has a hair-do!",
+  "lipstick": "Is it my shade?",
+  "powder_puff": "I can't see! I'm a ghost!",
+  "face_mask": "Ooh, avocado.",
+  "hairbrush": "That's a brush, not a bat!",
+  "shampoo": "No more tears? LIES!"
+ },
+ "moves": [
+  "face_draw",
+  "dryer_blast"
+ ],
+ "twist": "makeover",
+ "special": [
+  "hand_flick"
+ ],
+ "end_titles": [
+  "Needs Foundation",
+  "Half A Makeover",
+  "Refreshed And Dangerous",
+  "Sent To Orbit, Looking Fabulous"
+ ]
 }

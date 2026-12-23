@@ -1,6 +1,7 @@
-# Every kind of hit, and the 12 hidden combos (data/combos.json).
+# Every kind of hit, and the hidden combos (data/combos.json).
 extends RefCounted
 
+const Table := preload("res://src/prop_table.gd")
 const ZONES := ["head", "chest", "belly", "hips", "arm", "hand", "leg", "foot"]
 const DIRS := ["left", "right", "up", "down"]
 
@@ -14,8 +15,12 @@ static func all_hits() -> Array:
 		out.append("punch_" + z)
 	for d in DIRS:
 		out.append("fling_" + d)
-	for p in preload("res://src/props.gd").KINDS:
+	for p in Table.KINDS:
 		out.append("throw_" + p)
+	for m in preload("res://src/moves.gd").LIST:
+		out.append("move_" + m)
+	for t in preload("res://src/twists.gd").LIST:
+		out.append("twist_" + t)
 	for s in preload("res://src/specials.gd").LIST:
 		out.append("special_" + s)
 	return out
@@ -33,7 +38,11 @@ static func nice(id: String) -> String:
 		"fling":
 			return "Fling " + what
 		"throw":
-			return preload("res://src/props.gd").KINDS[what].label + " to him"
+			return Table.label(what)
+		"move":
+			return preload("res://src/moves.gd").LIST[what].name.capitalize()
+		"twist":
+			return preload("res://src/twists.gd").LIST[what]
 		"special":
 			return preload("res://src/specials.gd").LIST[what].name.capitalize().replace("!", "")
 	return id

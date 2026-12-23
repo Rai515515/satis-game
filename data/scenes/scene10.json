@@ -1,61 +1,77 @@
 {
-  "id": "scene10",
-  "order": 10,
-  "title": "Overreacting",
-  "goof": "\"You're overreacting.\"",
-  "theme": {
-    "wall": "ff9ecb",
-    "floor": "6f4b5e",
-    "accent": "ffd23f",
-    "sky": "ff7a6b"
+ "id": "scene10",
+ "order": 10,
+ "title": "Overreacting",
+ "goof": "\"You're overreacting.\"",
+ "room": "room_storm_rooftop",
+ "wall": "wall_break_10",
+ "theme": {
+  "wall": "5f6b80"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Nine crimes. NINE."
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "Nine things today. NINE."
-    },
-    {
-      "who": "guy",
-      "text": "You're overreacting."
-    },
-    {
-      "who": "girl",
-      "text": "You haven't SEEN overreacting."
-    }
-  ],
-  "retorts": [
-    "Now THIS is a reaction.",
-    "I take it all back!",
-    "Under-reacting is fine too!",
-    "Who invited the buffalo?",
-    "I'd like to rephrase.",
-    "Perfectly reasonable, actually."
-  ],
-  "props": [
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket"
-  ],
-  "special": [
-    "buffalo",
-    "giant_slipper",
-    "fridge",
-    "giant_k",
-    "hand_flick",
-    "tv_swallow",
-    "bed_launch",
-    "washing_machine",
-    "ladle"
-  ],
-  "end_titles": [
-    "Perfectly Reasonable",
-    "Legendary Overreaction",
-    "Full Season Finale",
-    "Queen Of Consequences"
-  ]
+  {
+   "who": "guy",
+   "text": "You're overreacting."
+  },
+  {
+   "who": "girl",
+   "text": "You wore ARMOUR to say that?!"
+  }
+ ],
+ "retorts": [
+  "This is a perfectly normal pan.",
+  "Can we talk about MY feelings?",
+  "I'd like to rephrase.",
+  "Who invited the buffalo?",
+  "I regret nothing! Some things!",
+  "Is it over? It's not over."
+ ],
+ "her_lines": [
+  "THIS is overreacting!",
+  "For the slice!",
+  "For the dress!",
+  "For all fourteen paragraphs!"
+ ],
+ "event": "Wow. Drama queen of the YEAR.",
+ "props": [
+  "slipper",
+  "frying_pan",
+  "watermelon",
+  "chair",
+  "water_bucket"
+ ],
+ "prop_lines": {
+  "pan_armour": "Hey! That's MINE!",
+  "slipper": "A classic. Respect.",
+  "frying_pan": "I hear bells. Wedding bells?",
+  "watermelon": "Seedless, I hope!",
+  "chair": "I wasn't sitting on it anyway.",
+  "water_bucket": "In a THUNDERSTORM?!"
+ },
+ "moves": [
+  "armour_rip",
+  "lightning_punch"
+ ],
+ "twist": "boss",
+ "special": [
+  "buffalo",
+  "giant_slipper",
+  "fridge",
+  "giant_k",
+  "hand_flick",
+  "tv_swallow",
+  "bed_launch",
+  "washing_machine",
+  "ladle"
+ ],
+ "end_titles": [
+  "Under-Reacted",
+  "Reasonable Response",
+  "Legendary Overreaction",
+  "Queen Of Consequences"
+ ]
 }

@@ -1,53 +1,70 @@
 {
-  "id": "scene01",
-  "order": 1,
-  "title": "Calm Down",
-  "goof": "He told her to calm down.",
-  "theme": {
-    "wall": "ffd59a",
-    "floor": "c98a55",
-    "accent": "ff7a6b",
-    "sky": "8fd8ff"
+ "id": "scene01",
+ "order": 1,
+ "title": "Calm Down",
+ "goof": "He told her to calm down.",
+ "room": "room_yoga",
+ "wall": "wall_break_01",
+ "theme": {
+  "wall": "b9dcb4"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Worst. Day. Ever."
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "I've had the worst day ever!"
-    },
-    {
-      "who": "guy",
-      "text": "Babe. Calm down."
-    },
-    {
-      "who": "girl",
-      "text": "Oh. I'll show you calm."
-    }
-  ],
-  "retorts": [
-    "Is this calm?",
-    "You seem... not calm.",
-    "I meant it nicely!",
-    "Okay, deep breaths. Mine.",
-    "Calm is a journey!",
-    "Noted. Very noted."
-  ],
-  "props": [
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket"
-  ],
-  "special": [
-    "buffalo"
-  ],
-  "end_titles": [
-    "Certified Calm",
-    "Zen Master",
-    "Totally Relaxed Now",
-    "Inner Peace Achieved"
-  ]
+  {
+   "who": "guy",
+   "text": "Babe. Calm down."
+  },
+  {
+   "who": "girl",
+   "text": "Oh, I'll show you calm."
+  }
+ ],
+ "retorts": [
+  "See? Not calm.",
+  "Breathe in... ow.",
+  "My app says you're stressed.",
+  "I'm calm. You try it.",
+  "You should smile more!",
+  "Have you tried yoga?"
+ ],
+ "her_lines": [
+  "Am I calm NOW?",
+  "Breathe THIS.",
+  "Find your centre. I did.",
+  "Namaste down."
+ ],
+ "event": "My mom never shouts like this.",
+ "props": [
+  "yoga_mat",
+  "singing_bowl",
+  "foam_roller",
+  "stress_ball",
+  "incense_holder",
+  "cushion"
+ ],
+ "prop_lines": {
+  "yoga_mat": "That was non-slip!",
+  "singing_bowl": "I can hear colours.",
+  "foam_roller": "Oh! Right there, actually.",
+  "stress_ball": "Why is it smiling?!",
+  "incense_holder": "Smells like regret.",
+  "cushion": "Soft landing. Do it again."
+ },
+ "moves": [
+  "mat_roll",
+  "bowl_ring"
+ ],
+ "twist": "meditate",
+ "special": [
+  "buffalo"
+ ],
+ "end_titles": [
+  "Certified Stressed",
+  "Slightly Calmer",
+  "Zen Master",
+  "Inner Peace (His: Gone)"
+ ]
 }

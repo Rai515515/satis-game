@@ -8,6 +8,9 @@ const Props := preload("res://src/props.gd")
 const Fx := preload("res://src/fx.gd")
 const Sfx := preload("res://src/sfx.gd")
 const Specials := preload("res://src/specials.gd")
+const Moves := preload("res://src/moves.gd")
+const Twists := preload("res://src/twists.gd")
+const Music := preload("res://src/music.gd")
 const Ui := preload("res://src/ui.gd")
 const Game := preload("res://src/game.gd")
 const Save := preload("res://src/save.gd")
@@ -25,6 +28,9 @@ var props: Node3D
 var fx: Node3D
 var sfx: Node
 var specials: Node3D
+var moves: Node3D
+var twists: Node3D
+var music: Node
 var ui: CanvasLayer
 var game: Node
 var save := Save.new()
@@ -52,7 +58,7 @@ func _ready() -> void:
 		if s.id == scene_id and s.error == "":
 			play_scene(s)
 			# screenshot helper, only on a developer's own machine
-			if _url_param("full") == "1" and str(JavaScriptBridge.eval("location.hostname", true)) == "localhost":
+			if _url_param("full") == "1" and str(JavaScriptBridge.eval("location.hostname", true)) in ["localhost", "127.0.0.1"]:
 				game.bar = 100.0
 
 func _url_param(key: String) -> String:
@@ -65,15 +71,15 @@ func _build_world() -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("ffe8d0")
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color("fff0e4")
+	env.ambient_light_energy = 0.62
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-42, 28, 0)
 	sun.light_color = Color("fff0d8")
-	sun.light_energy = 0.8
+	sun.light_energy = 0.72
 	sun.shadow_enabled = false
 	add_child(sun)
 	var fill := DirectionalLight3D.new()
@@ -93,8 +99,8 @@ func _build_world() -> void:
 	add_child(guy)
 	girl = Girl.new()
 	add_child(girl)
-	girl.position = Vector3(-0.78, 0, 0.45)
-	girl.rotation.y = 0.7
+	girl.position = Vector3(-0.98, 0, 0.4)
+	girl.rotation.y = 0.55
 	girl.build_hands(camera)
 	girl.show_hands(false)
 	props = Props.new()
@@ -108,6 +114,15 @@ func _build_world() -> void:
 	specials = Specials.new()
 	add_child(specials)
 	specials.setup(guy, room, fx, sfx)
+	moves = Moves.new()
+	moves.app = self
+	add_child(moves)
+	twists = Twists.new()
+	twists.app = self
+	add_child(twists)
+	music = Music.new()
+	music.app = self
+	add_child(music)
 	ui = Ui.new()
 	ui.app = self
 	add_child(ui)
@@ -133,27 +148,33 @@ func _fit() -> void:
 
 func reset_world(data: Dictionary) -> void:
 	specials.clear()
+	moves.clear()
+	twists.stop()
 	fx.clear()
-	guy.reset()
+	guy.clean_up()
 	room.queue_free()
 	room = Room.new()
 	add_child(room)
 	move_child(room, 0)
-	room.build(data.get("theme", {}))
+	room.build(data)
 	specials.room = room
 	env.background_color = Color(str(data.get("theme", {}).get("wall", "ffd59a")))
 
 func _idle_world() -> void:
 	game.stop()
 	specials.clear()
+	moves.clear()
+	twists.stop()
+	music.stop()
 	fx.clear()
 	props.clear()
 	room.repair_wall()
-	guy.reset()
+	guy.clean_up()
+	guy.look = Vector3(0, 1.7, 3.5)
 	guy.pose = "smug"
 	girl.visible = true
 	girl.mood("angry")
-	girl.point(false)
+	girl.play("idle")
 	girl.show_hands(false)
 	env.background_color = Color("ffd59a")
 	game.cam_pos = game.SIDE_POS
@@ -197,6 +218,8 @@ func toggle(key: String) -> void:
 	save.data[key] = not save.data[key]
 	save.write()
 	sfx.enabled = save.data.sound
+	if not sfx.enabled:
+		music.stop()
 	fx.reduced_shake = save.data.reduced_shake
 	sfx.play("pop")
 
@@ -226,6 +249,7 @@ func _process(delta: float) -> void:
 	var dt: float = fx.advance(delta)
 	game.process(delta, dt)
 	if dt > 0.0:
+		moves.step(dt)
 		guy.step(dt)
 		props.step(dt)
 		specials.step(dt)
@@ -237,6 +261,7 @@ func _process(delta: float) -> void:
 	camera.look_at(game.cam_at)
 	camera.position += camera.global_transform.basis * fx.shake_offset()
 	ui.step(delta)
+	music.step(delta, game.furious > 0.0 or game.state == "special")
 	if web:
 		_publish(delta)
 

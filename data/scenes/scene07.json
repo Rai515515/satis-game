@@ -1,53 +1,71 @@
 {
-  "id": "scene07",
-  "order": 7,
-  "title": "5 Minutes Away",
-  "goof": "\"5 minutes away\" - still in bed.",
-  "theme": {
-    "wall": "ffe6a8",
-    "floor": "b5835f",
-    "accent": "6c8cff",
-    "sky": "ffc98a"
+ "id": "scene07",
+ "order": 7,
+ "title": "5 Minutes Away",
+ "goof": "\"5 minutes away\" - still in bed.",
+ "room": "room_bedroom_morning",
+ "wall": "wall_break_07",
+ "theme": {
+  "wall": "b7dcee"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Where ARE you?"
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "Where are you?"
-    },
-    {
-      "who": "guy",
-      "text": "5 minutes away!"
-    },
-    {
-      "who": "girl",
-      "text": "I can SEE your blanket."
-    }
-  ],
-  "retorts": [
-    "Make it 10 minutes.",
-    "I was mentally on the way.",
-    "My socks are ready!",
-    "Traffic in the hallway.",
-    "I'm basically there.",
-    "Five bed minutes."
-  ],
-  "props": [
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow",
-    "frying_pan",
-    "flower_pot",
-    "watermelon"
-  ],
-  "special": [
-    "bed_launch"
-  ],
-  "end_titles": [
-    "Finally Up",
-    "Alarm Clock Of Doom",
-    "Arrived On Time (Flying)",
-    "Snooze Cancelled"
-  ]
+  {
+   "who": "guy",
+   "text": "5 minutes away!"
+  },
+  {
+   "who": "girl",
+   "text": "I can SEE your blanket."
+  }
+ ],
+ "retorts": [
+  "Make it 10 minutes.",
+  "I was mentally on the way.",
+  "Traffic in the hallway.",
+  "Five BED minutes.",
+  "My alarm is shy.",
+  "I'm basically there."
+ ],
+ "her_lines": [
+  "Rise and shine!",
+  "You're LATE.",
+  "Wakey wakey!",
+  "Snooze THIS."
+ ],
+ "event": "Actually... can we do tomorrow?",
+ "props": [
+  "alarm_clock",
+  "blanket",
+  "pillow",
+  "water_jug",
+  "smelly_sock",
+  "megaphone"
+ ],
+ "prop_lines": {
+  "alarm_clock": "Snooze! SNOOZE!",
+  "blanket": "Oh nice, thanks. G'night.",
+  "pillow": "Perfect. Zzz.",
+  "water_jug": "I'M UP! I'M UP!",
+  "smelly_sock": "So THAT's where it was.",
+  "megaphone": "I heard you the first time!"
+ },
+ "moves": [
+  "blanket_yank",
+  "mega_blast"
+ ],
+ "twist": "sleepy",
+ "special": [
+  "bed_launch"
+ ],
+ "end_titles": [
+  "Still Snoozing",
+  "One Eye Open",
+  "Alarm Clock Of Doom",
+  "Arrived On Time (Flying)"
+ ],
+ "shout": "GET UUUUUP!!!"
 }

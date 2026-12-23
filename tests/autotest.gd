@@ -33,6 +33,11 @@ func on_screen(world: Vector3) -> Vector2:
 func stand() -> void:
 	app.guy.reset()
 	app.fx.clear()
+	app.game.close_up = 0.0
+	app.game.cam_pos = app.game.FP_POS
+	app.game.cam_at = app.game.FP_AT
+	app.game.cam_goal = app.game.FP_POS
+	app.game.cam_goal_at = app.game.FP_AT
 	await frames(3)
 
 func _run() -> void:
@@ -62,6 +67,14 @@ func _run() -> void:
 		print("%d TESTS FAILED" % failures.size())
 		quit(1)
 
+func throw_prop(p: Dictionary) -> void:
+	await stand()
+	if p.state != "rest":
+		app.props._home(p)
+	var at := on_screen(p.pos)
+	await drag(at, at + Vector2((app.screen_size().x * 0.5 - at.x) * 0.4, -430), 3, 5)
+	await frames(45)
+
 func play(scene: Dictionary) -> void:
 	var id: String = scene.id
 	app.play_scene(scene)
@@ -71,40 +84,70 @@ func play(scene: Dictionary) -> void:
 	while app.game.state == "intro" and waited < 420:
 		waited += 1
 		await process_frame
-	check(app.game.state == "fight" and waited <= 370, id + ": intro too long or stuck")
+	check(app.game.state == "fight" and waited <= 250, id + ": intro too long or stuck")
 	await frames(40)
 	var g: Node = app.game
-	# tap, swipe, charged punch, grab-fling on him
+	var guy: Node = app.guy
+	# plain hits first, without the scene's twist
+	app.twists.stop()
+	g.event_done = true
 	await stand()
-	var head := on_screen(app.guy.pos[app.guy.HEAD])
+	var head := on_screen(guy.pos[guy.HEAD])
 	await drag(head, head, 2, 1)
 	check("slap_head" in g.found, id + ": head tap did not register " + str(g.found))
 	await stand()
-	var belly := on_screen(app.guy.pos[app.guy.PELVIS].lerp(app.guy.pos[app.guy.CHEST], 0.5))
+	var belly := on_screen(guy.pos[guy.PELVIS].lerp(guy.pos[guy.CHEST], 0.5))
 	await drag(belly + Vector2(-220, 0), belly + Vector2(220, 0), 0, 5)
 	check("swipe_right" in g.found, id + ": swipe did not register " + str(g.found))
 	await stand()
-	var chest := on_screen(app.guy.pos[app.guy.CHEST])
+	var chest := on_screen(guy.pos[guy.CHEST])
 	await drag(chest, chest, 40, 1)
 	check("punch_body" in g.found, id + ": charged punch did not register " + str(g.found))
 	await stand()
-	chest = on_screen(app.guy.pos[app.guy.CHEST])
+	chest = on_screen(guy.pos[guy.CHEST])
 	await drag(chest, chest + Vector2(0, -420), 18, 6)
 	check("fling_up" in g.found, id + ": fling did not register " + str(g.found))
 	await frames(150)
-	check(app.guy.state == "stand", id + ": not back up in time")
-	# throw every prop
+	check(guy.state == "stand", id + ": not back up in time")
 	for p in app.props.items.duplicate():
-		if g.state != "fight" or p.kind == "watermelon_split":
-			continue
-		await stand()
-		if p.state != "rest":
-			app.props._home(p)
-		var at := on_screen(p.pos)
-		await drag(at, at + Vector2((360 - at.x) * 0.4, -430), 3, 5)
-		await frames(45)
+		g.time_left = 30.0
+		await throw_prop(p)
 		check(("throw_" + p.kind) in g.found, id + ": throwing %s missed" % p.kind)
 		check(app.props.loose_count() <= 12, id + ": too many loose objects")
+	# both scene buttons
+	for i in 2:
+		g.time_left = 30.0
+		g.cool = [0.0, 0.0]
+		await stand()
+		app.ui.move_btns[i].pressed.emit()
+		check(app.moves.running(), id + ": button %d did nothing" % i)
+		if scene.moves[i] == "face_draw":
+			var h: Vector2 = on_screen(guy.pos[guy.HEAD] + Vector3(-0.15, 0, 0.3))
+			await frames(20)
+			await drag(h, h + Vector2(130, 30), 2, 20)
+			check(app.moves._dot_count > 20, id + ": could not draw on him")
+		waited = 0
+		while app.moves.running() and waited < 500:
+			waited += 1
+			g.time_left = 30.0
+			await process_frame
+		check(("move_" + scene.moves[i]) in g.found, id + ": move %s never landed" % scene.moves[i])
+		await frames(150)
+		check(guy.state == "stand" and not guy.captured and not guy.frozen, id + ": stuck after " + scene.moves[i])
+	await win_twist(scene)
+	if scene.twist == "boss":
+		for p in app.props.items.duplicate():
+			if p.kind == "pan_armour":
+				app.twists.stop()
+				await throw_prop(p)
+		check("throw_pan_armour" in g.found, id + ": cannot throw his armour")
+	# he says something worse halfway
+	app.twists.stop()
+	await stand()
+	g.event_done = false
+	g.time_left = 14.0
+	await frames(5)
+	check(g.furious > 0.0, id + ": she never gets furious")
 	g.bar = 100.0
 	await frames(3)
 	check(app.ui.special_btn != null and app.ui.special_btn.visible, id + ": no SPECIAL button")
@@ -120,17 +163,48 @@ func play(scene: Dictionary) -> void:
 	await frames(30)
 	print("ok  %s  hits=%d  special=%.1fs" % [id, g.found.size(), waited / 60.0])
 
+# Play the scene's own rule with taps until it is won.
+func win_twist(scene: Dictionary) -> void:
+	var g: Node = app.game
+	var guy: Node = app.guy
+	await stand()
+	app.twists.start(scene.twist)
+	var id: String = "twist_" + scene.twist
+	var spots := [guy.HEAD, guy.CHEST, guy.KN_L, guy.HA_R, guy.FT_R]
+	var n := 0
+	for i in 2400:
+		g.time_left = 30.0
+		g.bar = clampf(g.bar, 0.0, 65.0)
+		if id in g.found:
+			break
+		await process_frame
+		if i % 14 != 0:
+			continue
+		if app.twists.kay != null and is_instance_valid(app.twists.kay):
+			var k := on_screen(app.twists.kay.global_position)
+			await drag(k, k + Vector2(0, -60), 0, 2)
+			continue
+		if scene.twist in ["meditate", "last_slice", "spoiler", "mom_call", "k_fire"] and not app.twists.on:
+			continue
+		var spot: int = guy.HA_R if scene.twist == "last_slice" else spots[n % 5]
+		n += 1
+		var p := on_screen(guy.pos[spot])
+		await drag(p, p, 1, 1)
+	check(id in g.found, scene.id + ": could not win " + id)
+
 # Every Hit Book entry and secret combo must be possible with fingers.
 func test_every_hit() -> void:
 	app.play_scene(app.scenes[0])
 	await frames(30)
 	app.game.pointer_down(Vector2(360, 900))
 	await frames(10)
+	app.twists.stop()
 	var g: Node = app.game
 	var guy: Node = app.guy
+	g.event_done = true
 	var at := {"head": [guy.HEAD, guy.HEAD, 0.0], "chest": [guy.CHEST, guy.NECK, 0.15], "belly": [guy.PELVIS, guy.CHEST, 0.55],
 		"hips": [guy.PELVIS, guy.PELVIS, 0.0], "arm": [guy.SH_R, guy.EL_R, 0.7], "hand": [guy.HA_R, guy.HA_R, 0.0],
-		"leg": [guy.HIP_R, guy.KN_R, 0.6], "foot": [guy.FT_R, guy.FT_R, 0.0]}
+		"leg": [guy.HIP_R, guy.KN_R, 0.8], "foot": [guy.FT_R, guy.FT_R, 0.0]}
 	for zone in at:
 		g.time_left = 30.0
 		await stand()
@@ -153,9 +227,25 @@ func test_every_hit() -> void:
 		p = on_screen(guy.pos[guy.CHEST])
 		await drag(p, p + dirs[d] * 320, 18, 6)
 		check(("fling_" + d) in g.found, "cannot fling " + d)
+	# the same slap again and again gets blocked
+	var blocked := false
+	for i in 3:
+		await stand()
+		var p := on_screen(guy.pos[guy.HEAD])
+		await drag(p, p, 2, 1)
+		blocked = guy.act == "block"
+	check(blocked, "he never blocks a boring slap")
+	# limbs must not fold the wrong way or stretch while he is thrown about
+	for i in 40:
+		guy.knock(guy.center(), Vector3(randf_range(-6, 6), randf_range(1, 6), randf_range(-5, 2)))
+		await frames(8)
+		for c in guy.BONES.size():
+			var len: float = guy.pos[guy.BONES[c][0]].distance_to(guy.pos[guy.BONES[c][1]])
+			check(len < guy.lengths[c] * 1.45 + 0.05, "a limb stretched to %.2f of its length" % (len / guy.lengths[c]))
 	var hitbook := load("res://src/hitbook.gd")
 	var all: Array = hitbook.all_hits()
-	check(app.combos.size() == 12, "expected 12 secret combos")
+	check(all.size() == 118, "expected 118 hits, got %d" % all.size())
+	check(app.combos.size() == 27, "expected 27 secret combos")
 	for c in app.combos:
 		var history: Array = []
 		for step in c.steps:
@@ -170,7 +260,7 @@ func test_every_hit() -> void:
 
 func test_broken() -> void:
 	var path := "user://broken.json"
-	for text in ["{ \"id\": \"x\", ", "[1,2]", "{\"id\":\"x\",\"title\":\"t\",\"goof\":\"g\",\"order\":1,\"intro\":[{\"who\":\"guy\",\"text\":\"hi\"}],\"retorts\":[\"a\"],\"props\":[\"anvil\"],\"special\":[\"buffalo\"],\"end_titles\":[\"a\"]}"]:
+	for text in ["{ \"id\": \"x\", ", "[1,2]", "{\"id\":\"x\",\"title\":\"t\",\"goof\":\"g\",\"order\":1,\"intro\":[{\"who\":\"guy\",\"text\":\"hi\"}],\"retorts\":[\"a\"],\"room\":\"room_yoga\",\"wall\":\"wall_break_01\",\"twist\":\"pink\",\"event\":\"e\",\"moves\":[\"mat_roll\"],\"her_lines\":[\"a\"],\"prop_lines\":{},\"props\":[\"anvil\"],\"special\":[\"buffalo\"],\"end_titles\":[\"a\"]}"]:
 		var f := FileAccess.open(path, FileAccess.WRITE)
 		f.store_string(text)
 		f.close()

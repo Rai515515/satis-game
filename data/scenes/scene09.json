@@ -1,53 +1,70 @@
 {
-  "id": "scene09",
-  "order": 9,
-  "title": "Mom's Cooking",
-  "goof": "\"My mom makes it better.\"",
-  "theme": {
-    "wall": "ffd0a0",
-    "floor": "9c6b4a",
-    "accent": "e8484c",
-    "sky": "ffb37a"
+ "id": "scene09",
+ "order": 9,
+ "title": "Mom's Cooking",
+ "goof": "\"My mom makes it better.\"",
+ "room": "room_indian_kitchen",
+ "wall": "wall_break_09",
+ "theme": {
+  "wall": "ffe48a"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "I cooked for THREE hours."
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "I cooked for three hours."
-    },
-    {
-      "who": "guy",
-      "text": "My mom makes it better."
-    },
-    {
-      "who": "girl",
-      "text": "Then fly to your mom."
-    }
-  ],
-  "retorts": [
-    "She adds more salt!",
-    "Yours is... also food.",
-    "I'll call her for the recipe.",
-    "Second best is still a medal!",
-    "I meant better-looking pots.",
-    "Mmm! Too late?"
-  ],
-  "props": [
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow"
-  ],
-  "special": [
-    "ladle"
-  ],
-  "end_titles": [
-    "Master Chef",
-    "Served Hot",
-    "Five Star Launch",
-    "Compliments To The Chef"
-  ]
+  {
+   "who": "guy",
+   "text": "My mom makes it better."
+  },
+  {
+   "who": "girl",
+   "text": "Mom's on video call. Say hi."
+  }
+ ],
+ "retorts": [
+  "Yours is... also food.",
+  "Mom adds love. And salt.",
+  "Second best is still a medal!",
+  "Can I order in?",
+  "Mom! She's hitting me! Mom?",
+  "Is it supposed to crunch?"
+ ],
+ "her_lines": [
+  "More salt?",
+  "Your mom agrees!",
+  "Eat THIS.",
+  "Order's ready!"
+ ],
+ "event": "It's giving... hostel mess food.",
+ "props": [
+  "belan",
+  "kadhai_lid",
+  "roti",
+  "masala_box",
+  "pressure_cooker",
+  "chilli"
+ ],
+ "prop_lines": {
+  "belan": "Classic. Mom has the same one.",
+  "kadhai_lid": "I'm seeing two dinners.",
+  "roti": "Perfectly round. Impressive.",
+  "masala_box": "Ah... ah... ACHOO!",
+  "pressure_cooker": "That's three whistles!",
+  "chilli": "WATER! WATER! MILK!"
+ },
+ "moves": [
+  "roti_slaps",
+  "cooker_seat"
+ ],
+ "twist": "mom_call",
+ "special": [
+  "ladle"
+ ],
+ "end_titles": [
+  "Needs More Salt",
+  "Served Lukewarm",
+  "Five Star Launch",
+  "Mom's Favourite (You, Not Him)"
+ ]
 }

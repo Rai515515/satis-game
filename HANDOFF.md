@@ -1,29 +1,25 @@
-# Handoff — version v1.0
+# Handoff - version v2.0
 
 Live link: https://rai515515.github.io/satis-game/
-Spec: docs/SPEC.md. Repo: `Rai515515/satis-game` (the spec says "satisfaction-game"; this is the one that was attached).
+Specs: docs/SPEC.md, then docs/SPEC_V2.md. Repo: `Rai515515/satis-game`. Art came from branch `art`, now in main.
 
 ## Done
-- M1-M5: 10 scenes, all gestures, hit feel, ragdoll, 8 props, 9 specials (scene 10 runs all),
-  Hit Book (36 hits, 12 secret combos), local save, share/download, sound and less-shake toggles.
-- Download about 5.7 MB (gzip) using a slim engine: tools/web_template.zip.
-- Tests: `tests/run.sh` (10 scenes, every hit and combo, broken JSON, save). Failure blocks deploy.
-- Checked in headless Chrome at 405x720: all screens, 0 console errors.
+- New guy, girl, hands, 10 rooms, 60 props and 9 specials from the art pack.
+- 20 scene moves, 10 twists, 118 Hit Book entries, 27 secret combos, a tune per scene.
+- `tests/run.sh` plays all scenes with fake fingers: every prop, move, twist, special, combo, broken JSON, save. Failure blocks deploy.
+- Played in Chrome at phone size with touch: no errors. Download about 15.5 MB.
 
 ## Next
-- Phone test by the owner: touch feel, sound, fps, share menu, save after reopening.
-- Artist .glb files into assets/models/.
+- Owner's phone test: fps, sound and music levels, touch feel, difficulty of the twists.
 
 ## Known problems
-- Never run on a real phone: fps and sound are unmeasured (headless Chrome with no graphics chip gave ~11 fps, which says nothing about phones).
-- Some specials clip through the props and the girl for a moment.
-- Godot upgrade means rebuilding tools/web_template.zip (tools/build_engine.sh, needs emsdk).
-- The slim engine has no 3D physics, 2D physics or navigation. Artist .glb files with plain meshes,
-  textures and animations are fine; ones relying on collision shapes are not.
+- Speed on a real phone is unmeasured.
+- The shirt stretches when his arms go high.
+- Rebuilding tools/web_template.zip is needed for a Godot upgrade (tools/build_engine.sh). It has no physics engine or navigation.
 
 ## Map
-- src/tuning.gd: every feel number. data/scenes/*.json: one scene each. data/combos.json: secrets.
-- src/: main (world, screens), game (round + gestures), guy (ragdoll), girl, props, specials,
-  fx, sfx (sounds in code), ui, widgets, room, models (+ .glb override), save, share.
-- assets/models/README.md: how the artist's .glb files plug in.
-- New scene: copy a JSON in data/scenes, change id/order/text/props/special. No code.
+- src/tuning.gd: feel and score numbers. data/scenes/*.json: one scene each. data/combos.json: secrets.
+- src/guy.gd body, poses, faces, things stuck to him. src/girl.gd her and her hands.
+- src/prop_table.gd the props and what each does. src/moves.gd scene buttons. src/twists.gd scene rules. src/specials.gd big attacks.
+- src/game.gd round, gestures, hits, score. src/main.gd world and screens. src/music.gd, src/sfx.gd sound made in code.
+- New scene: copy a JSON in data/scenes and reuse existing props, moves, twist and special. No code.

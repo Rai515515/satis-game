@@ -1,53 +1,70 @@
 {
-  "id": "scene04",
-  "order": 4,
-  "title": "K",
-  "goof": "He replied \"k\" to her long message.",
-  "theme": {
-    "wall": "bcd4ff",
-    "floor": "a98765",
-    "accent": "34c759",
-    "sky": "c9b6ff"
+ "id": "scene04",
+ "order": 4,
+ "title": "K",
+ "goof": "He replied \"k\" to her long message.",
+ "room": "room_chat",
+ "wall": "wall_break_04",
+ "theme": {
+  "wall": "e6f0e4"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "I wrote you 14 paragraphs!"
   },
-  "intro": [
-    {
-      "who": "girl",
-      "text": "I wrote you 14 paragraphs!"
-    },
-    {
-      "who": "guy",
-      "text": "k"
-    },
-    {
-      "who": "girl",
-      "text": "Say that again."
-    }
-  ],
-  "retorts": [
-    "k",
-    "ok k",
-    "I read it! The first line.",
-    "k means kool!",
-    "Can you send a summary?",
-    "kk?"
-  ],
-  "props": [
-    "frying_pan",
-    "flower_pot",
-    "watermelon",
-    "chair",
-    "newspaper",
-    "water_bucket",
-    "slipper",
-    "pillow"
-  ],
-  "special": [
-    "giant_k"
-  ],
-  "end_titles": [
-    "K.O.",
-    "Read Receipt: Regret",
-    "Please Type Full Words",
-    "Seen At 11:59"
-  ]
+  {
+   "who": "guy",
+   "text": "k"
+  },
+  {
+   "who": "girl",
+   "text": "Type. That. Again."
+  }
+ ],
+ "retorts": [
+  "kk",
+  "I read it! The first line.",
+  "k means kool!",
+  "New phone, who dis?",
+  "My thumb was tired.",
+  "I liked it. With a thumbs up."
+ ],
+ "her_lines": [
+  "Seen THIS?",
+  "Read it AGAIN.",
+  "Typing... typing... BAM.",
+  "Full words. Now."
+ ],
+ "event": "Can you send a summary?",
+ "props": [
+  "keyboard",
+  "emoji_ball",
+  "giant_phone",
+  "typing_dots",
+  "blue_tick",
+  "voice_note"
+ ],
+ "prop_lines": {
+  "keyboard": "asdfghjkl!",
+  "emoji_ball": "Crying-laughing. Mostly crying.",
+  "giant_phone": "Finally, a call!",
+  "typing_dots": "Say something already!",
+  "blue_tick": "Okay, I saw that one.",
+  "voice_note": "I'm not listening to all that."
+ },
+ "moves": [
+  "bubble_trap",
+  "block_wall"
+ ],
+ "twist": "k_fire",
+ "special": [
+  "giant_k"
+ ],
+ "end_titles": [
+  "Left On Read",
+  "Seen At 11:59",
+  "Please Type Full Words",
+  "K.O."
+ ]
 }
