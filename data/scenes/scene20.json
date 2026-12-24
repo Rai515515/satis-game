@@ -1,0 +1,70 @@
+{
+ "id": "scene20",
+ "order": 20,
+ "title": "It's Rigged",
+ "goof": "2,000 rupees. One tiny teddy.",
+ "room": "room_fair",
+ "theme": {
+  "wall": "3d2c6b",
+  "bits": "7a5cc4"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "You spent HOW much?"
+  },
+  {
+   "who": "guy",
+   "text": "I won you a teddy!"
+  },
+  {
+   "who": "girl",
+   "text": "It has ONE eye."
+  }
+ ],
+ "retorts": [
+  "One more go! ONE MORE!",
+  "The hook moved! I saw it!",
+  "He's called Kevin.",
+  "It's an investment bear.",
+  "I nearly won a goldfish.",
+  "The hammer was tired!"
+ ],
+ "her_lines": [
+  "Step right up!",
+  "Every hit wins!",
+  "Try your luck!",
+  "We have a winner!"
+ ],
+ "event": "I also bet your scooter.",
+ "props": [
+  "candy_floss",
+  "teddy",
+  "ring_toss",
+  "toy_hammer",
+  "balloon",
+  "emoji_ball"
+ ],
+ "prop_lines": {
+  "candy_floss": "It's in my eyebrows.",
+  "teddy": "KEVIN! How could you?",
+  "ring_toss": "NOW it lands?!",
+  "toy_hammer": "Squeak! I mean OW!",
+  "balloon": "That cost 300 rupees!",
+  "emoji_ball": "LOL. I mean ow."
+ },
+ "moves": [
+  "ring_the_bell",
+  "floss_wrap"
+ ],
+ "twist": "mole",
+ "special": [
+  "cannon"
+ ],
+ "end_titles": [
+  "No Prize",
+  "Tiny Keychain",
+  "Medium Bear",
+  "Giant Teddy"
+ ]
+}

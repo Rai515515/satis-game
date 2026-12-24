@@ -1,0 +1,70 @@
+{
+ "id": "scene13",
+ "order": 13,
+ "title": "The Shortcut",
+ "goof": "He knows a shortcut. It's been 4 hours.",
+ "room": "room_road",
+ "theme": {
+  "wall": "a9dcf5",
+  "bits": "ff8fa8"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "We passed that cow twice."
+  },
+  {
+   "who": "guy",
+   "text": "It's a different cow."
+  },
+  {
+   "who": "girl",
+   "text": "It WAVED at me."
+  }
+ ],
+ "retorts": [
+  "Maps are for quitters.",
+  "We're not lost. We're early.",
+  "I navigate by vibes.",
+  "North is a mindset.",
+  "The cow agrees with me.",
+  "Turn left at my dignity."
+ ],
+ "her_lines": [
+  "Recalculating...",
+  "Wrong turn!",
+  "U-turn. NOW.",
+  "You have arrived."
+ ],
+ "event": "Ask for directions? What am I, weak?",
+ "props": [
+  "road_map",
+  "traffic_cone",
+  "spare_tyre",
+  "car_horn",
+  "soda_cup",
+  "slipper"
+ ],
+ "prop_lines": {
+  "road_map": "Hey, that's where we are!",
+  "traffic_cone": "Do I look like a hazard?",
+  "spare_tyre": "I was going to change that!",
+  "car_horn": "MY EARS! THE COW!",
+  "soda_cup": "That was for the road!",
+  "slipper": "Driving shoes?!"
+ },
+ "moves": [
+  "cone_stack",
+  "tyre_stack"
+ ],
+ "twist": "signs",
+ "special": [
+  "bus"
+ ],
+ "end_titles": [
+  "Still Lost",
+  "Nearly There",
+  "Good Navigator",
+  "You Have Arrived"
+ ]
+}

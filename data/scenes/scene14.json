@@ -1,0 +1,70 @@
+{
+ "id": "scene14",
+ "order": 14,
+ "title": "One More Photo",
+ "goof": "200 photos. All of his thumb.",
+ "room": "room_beach",
+ "theme": {
+  "wall": "9fe0f7",
+  "bits": "ff8a9a"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Did you get the sunset?"
+  },
+  {
+   "who": "guy",
+   "text": "I got something better."
+  },
+  {
+   "who": "girl",
+   "text": "This is your THUMB."
+  }
+ ],
+ "retorts": [
+  "It's called composition.",
+  "The thumb adds depth.",
+  "Say cheese! No? Okay.",
+  "You blinked. For an hour.",
+  "My good side is the camera's back.",
+  "It's art. Thumb art."
+ ],
+ "her_lines": [
+  "Say cheese!",
+  "Nice angle.",
+  "Hold that pose!",
+  "Delete THIS."
+ ],
+ "event": "I posted the one where you're chewing.",
+ "props": [
+  "camera",
+  "beach_ball",
+  "sand_bucket",
+  "coconut",
+  "water_bucket",
+  "popcorn"
+ ],
+ "prop_lines": {
+  "camera": "Not the lens! NOT THE LENS!",
+  "beach_ball": "Ha! That didn't... ow.",
+  "sand_bucket": "It's in my everywhere.",
+  "coconut": "Is that... milk?",
+  "water_bucket": "I just dried off!",
+  "popcorn": "The seagulls! THEY SEE ME!"
+ },
+ "moves": [
+  "sand_bury",
+  "coconut_rain"
+ ],
+ "twist": "photo",
+ "special": [
+  "big_wave"
+ ],
+ "end_titles": [
+  "Blurry",
+  "Out Of Focus",
+  "Good Lighting",
+  "Picture Perfect"
+ ]
+}

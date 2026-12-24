@@ -10,12 +10,18 @@ var chunks: Array = []
 var debris := Color("ffd59a")
 
 func build(data: Dictionary) -> void:
-	debris = Color(str(data.get("theme", {}).get("wall", "ffd59a")))
+	var theme: Dictionary = data.get("theme", {})
+	debris = Color(str(theme.get("bits", theme.get("wall", "ffd59a"))))
 	var room := M.make(str(data.get("room", "room_yoga")))
 	M.painted(room)
 	add_child(room)
-	wall_panel = M.make(str(data.get("wall", "wall_break_01")))
-	M.painted(wall_panel)
+	wall_panel = room.find_child("wall_break", true, false)      # chapters 2 and 3 have it inside the room file
+	if wall_panel != null:
+		wall_panel.get_parent().remove_child(wall_panel)
+		wall_panel.owner = null
+	else:
+		wall_panel = M.make(str(data.get("wall", "wall_break_01")))
+		M.painted(wall_panel)
 	wall_panel.position = Vector3(0, 0, -1.6)
 	add_child(wall_panel)
 	hole = Node3D.new()

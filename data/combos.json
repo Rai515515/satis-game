@@ -246,5 +246,197 @@
    "move_armour_rip",
    "throw_pan_armour"
   ]
+ },
+ {
+  "id": "leg_day",
+  "name": "Leg Day",
+  "hint": "Never skip it. Leg, leg, dumbbell.",
+  "steps": [
+   "slap_leg",
+   "slap_leg",
+   "throw_dumbbell"
+  ]
+ },
+ {
+  "id": "road_rage",
+  "name": "Road Rage",
+  "hint": "Honk, cone, tyre.",
+  "steps": [
+   "throw_car_horn",
+   "throw_traffic_cone",
+   "throw_spare_tyre"
+  ]
+ },
+ {
+  "id": "holiday_snaps",
+  "name": "Holiday Snaps",
+  "hint": "Camera, then something hairy from a tree.",
+  "steps": [
+   "throw_camera",
+   "throw_coconut"
+  ]
+ },
+ {
+  "id": "lost_luggage",
+  "name": "Lost Luggage",
+  "hint": "Pack him, then post the bag after him.",
+  "steps": [
+   "move_pack_him",
+   "throw_suitcase"
+  ]
+ },
+ {
+  "id": "full_english",
+  "name": "Full English",
+  "hint": "Eggs, ketchup, and a slap to serve.",
+  "steps": [
+   "throw_egg_tray",
+   "throw_ketchup_bottle",
+   "slap_*"
+  ]
+ },
+ {
+  "id": "hat_trick",
+  "name": "Hat Trick",
+  "hint": "The ball. The ball. The ball.",
+  "steps": [
+   "throw_cricket_ball",
+   "throw_cricket_ball",
+   "throw_cricket_ball"
+  ]
+ },
+ {
+  "id": "wrong_groom",
+  "name": "Wrong Groom",
+  "hint": "Dress him: turban, garland.",
+  "steps": [
+   "throw_turban",
+   "throw_flower_garland"
+  ]
+ },
+ {
+  "id": "coffee_break",
+  "name": "Coffee Break",
+  "hint": "Mug, stapler, then clear his desk.",
+  "steps": [
+   "throw_coffee_mug",
+   "throw_stapler",
+   "swipe_*"
+  ]
+ },
+ {
+  "id": "strongman",
+  "name": "Strong Woman",
+  "hint": "Hammer him, then ring the bell.",
+  "steps": [
+   "throw_toy_hammer",
+   "move_ring_the_bell"
+  ]
+ },
+ {
+  "id": "second_opinion",
+  "name": "Second Opinion",
+  "hint": "Listen to his heart. Then his head.",
+  "steps": [
+   "throw_stethoscope",
+   "slap_head"
+  ]
+ },
+ {
+  "id": "smores",
+  "name": "S'mores",
+  "hint": "Marshmallow, then the pan.",
+  "steps": [
+   "throw_marshmallow",
+   "throw_frying_pan"
+  ]
+ },
+ {
+  "id": "speed_reading",
+  "name": "Speed Reading",
+  "hint": "Two thick books and a hush.",
+  "steps": [
+   "throw_thick_book",
+   "throw_thick_book",
+   "throw_hush_sign"
+  ]
+ },
+ {
+  "id": "righty_tighty",
+  "name": "Righty Tighty",
+  "hint": "Spanner, then swipe right.",
+  "steps": [
+   "throw_spanner",
+   "swipe_right"
+  ]
+ },
+ {
+  "id": "up_up_down",
+  "name": "Cheat Code",
+  "hint": "Up, up, down, down.",
+  "steps": [
+   "swipe_up",
+   "swipe_up",
+   "swipe_down",
+   "swipe_down"
+  ]
+ },
+ {
+  "id": "dogs_dinner",
+  "name": "Dog's Dinner",
+  "hint": "Bowl, bone, sock.",
+  "steps": [
+   "throw_dog_bowl",
+   "throw_squeaky_bone",
+   "throw_smelly_sock"
+  ]
+ },
+ {
+  "id": "cold_shoulder",
+  "name": "Cold Shoulder",
+  "hint": "Snowball, arm, shovel.",
+  "steps": [
+   "throw_snowball",
+   "slap_arm",
+   "throw_shovel"
+  ]
+ },
+ {
+  "id": "five_stars",
+  "name": "Five Star Review",
+  "hint": "Paint him, then frame him.",
+  "steps": [
+   "move_action_paint",
+   "move_frame_him"
+  ]
+ },
+ {
+  "id": "final_answer",
+  "name": "Final Answer",
+  "hint": "Cards, buzzer, trapdoor.",
+  "steps": [
+   "throw_cue_cards",
+   "throw_buzzer",
+   "move_trapdoor"
+  ]
+ },
+ {
+  "id": "sentenced",
+  "name": "Sentenced",
+  "hint": "Book him, then bring the hammer down.",
+  "steps": [
+   "throw_law_book",
+   "throw_gavel"
+  ]
+ },
+ {
+  "id": "doggy_bag",
+  "name": "Doggy Bag",
+  "hint": "Soup first, then pasta, then bread.",
+  "steps": [
+   "throw_soup_bowl",
+   "throw_spaghetti",
+   "throw_baguette"
+  ]
  }
 ]

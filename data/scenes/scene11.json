@@ -1,0 +1,70 @@
+{
+ "id": "scene11",
+ "order": 11,
+ "title": "The Bill",
+ "goof": "He \"forgot\" his wallet. Again.",
+ "room": "room_restaurant",
+ "theme": {
+  "wall": "94303f",
+  "bits": "94303f"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Best dinner ever!"
+  },
+  {
+   "who": "guy",
+   "text": "Totally. Funny story..."
+  },
+  {
+   "who": "girl",
+   "text": "Where. Is. Your wallet?"
+  }
+ ],
+ "retorts": [
+  "I paid with my company.",
+  "Can we split the blame?",
+  "Dessert was YOUR idea.",
+  "I left a tip: smile more.",
+  "My wallet is shy.",
+  "Can I pay in hugs?"
+ ],
+ "her_lines": [
+  "Table for one!",
+  "That's MY tip.",
+  "Bon appetit!",
+  "Check, please."
+ ],
+ "event": "Also I ordered the lobster. To go.",
+ "props": [
+  "menu_card",
+  "soup_bowl",
+  "spaghetti",
+  "candle_stand",
+  "baguette",
+  "water_jug"
+ ],
+ "prop_lines": {
+  "menu_card": "I'll have the... ow.",
+  "soup_bowl": "HOT! Hot soup! HOT!",
+  "spaghetti": "Al dente. In my hair.",
+  "candle_stand": "So romantic. So heavy.",
+  "baguette": "Complimentary bread?",
+  "water_jug": "Still or sparkling?!"
+ },
+ "moves": [
+  "noodle_slurp",
+  "soup_dunk"
+ ],
+ "twist": "sneak",
+ "special": [
+  "chandelier"
+ ],
+ "end_titles": [
+  "He Dined And Dashed",
+  "Partially Paid",
+  "Bill Settled",
+  "Tipped 100%"
+ ]
+}

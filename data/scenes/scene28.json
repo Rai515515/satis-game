@@ -1,0 +1,69 @@
+{
+ "id": "scene28",
+ "order": 28,
+ "title": "My Kid Could Paint That",
+ "goof": "He said it to the artist. She's the artist.",
+ "room": "room_gallery",
+ "theme": {
+  "wall": "f6f3ee"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "So... what do you think?"
+  },
+  {
+   "who": "guy",
+   "text": "My nephew could do this."
+  },
+  {
+   "who": "girl",
+   "text": "I painted that."
+  }
+ ],
+ "retorts": [
+  "I LOVE it. Now. Suddenly.",
+  "Is it upside down?",
+  "It says... ouch.",
+  "Very brown. In a good way!",
+  "I thought it was the menu.",
+  "My nephew is VERY talented!"
+ ],
+ "her_lines": [
+  "It's called 'Regret'.",
+  "Bold strokes!",
+  "Suffer for art.",
+  "Abstract, isn't it?"
+ ],
+ "event": "I leaned on that one. It's better now.",
+ "props": [
+  "paint_tube",
+  "paintbrush",
+  "gold_frame",
+  "marble_bust",
+  "dye_bucket",
+  "lipstick"
+ ],
+ "prop_lines": {
+  "paint_tube": "Is that washable?!",
+  "paintbrush": "It tickles! It STAINS!",
+  "gold_frame": "I'm finally valuable!",
+  "marble_bust": "A head... to head.",
+  "dye_bucket": "I've become the art!",
+  "lipstick": "Avant-garde!"
+ },
+ "moves": [
+  "frame_him",
+  "action_paint"
+ ],
+ "twist": "auction",
+ "special": [
+  "paint_flood"
+ ],
+ "end_titles": [
+  "Rough Sketch",
+  "Work In Progress",
+  "Gallery Piece",
+  "Priceless"
+ ]
+}

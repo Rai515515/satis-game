@@ -7,9 +7,9 @@ const Girl := preload("res://src/girl.gd")
 const Props := preload("res://src/props.gd")
 const Fx := preload("res://src/fx.gd")
 const Sfx := preload("res://src/sfx.gd")
-const Specials := preload("res://src/specials.gd")
-const Moves := preload("res://src/moves.gd")
-const Twists := preload("res://src/twists.gd")
+const Specials := preload("res://src/more_specials.gd")
+const Moves := preload("res://src/more_moves.gd")
+const Twists := preload("res://src/more_twists.gd")
 const Music := preload("res://src/music.gd")
 const Ui := preload("res://src/ui.gd")
 const Game := preload("res://src/game.gd")
@@ -201,6 +201,7 @@ func play_scene(scene: Dictionary) -> void:
 		return
 	screen_name = "play"
 	current = scene
+	ui.chapter = clampi(int(scene.order - 1) / 10, 0, 2)
 	game.start(scene)
 
 func replay() -> void:

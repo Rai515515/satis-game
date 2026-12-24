@@ -1,0 +1,70 @@
+{
+ "id": "scene16",
+ "order": 16,
+ "title": "You Had One Job",
+ "goof": "She said milk. He bought 8 kg of onions.",
+ "room": "room_supermarket",
+ "theme": {
+  "wall": "d9f0df",
+  "bits": "3f8cff"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Did you get the milk?"
+  },
+  {
+   "who": "guy",
+   "text": "Better. ONIONS! 8 kilos!"
+  },
+  {
+   "who": "girl",
+   "text": "One. Job."
+  }
+ ],
+ "retorts": [
+  "They were on offer!",
+  "Onion milk is a thing.",
+  "You're crying. Happy tears?",
+  "I also forgot the bag.",
+  "Nobody said WHICH milk.",
+  "They'll last till 2040!"
+ ],
+ "her_lines": [
+  "Clean-up, aisle YOU.",
+  "Price check!",
+  "No refunds.",
+  "Got milk?"
+ ],
+ "event": "Oh, and I left the car there.",
+ "props": [
+  "onion_sack",
+  "milk_carton",
+  "egg_tray",
+  "shopping_basket",
+  "ketchup_bottle",
+  "watermelon"
+ ],
+ "prop_lines": {
+  "onion_sack": "I'm not crying, YOU'RE crying!",
+  "milk_carton": "So THAT'S what it looks like.",
+  "egg_tray": "Free range! FREE RANGE!",
+  "shopping_basket": "Ten items or fewer!",
+  "ketchup_bottle": "It's ketchup. It's KETCHUP.",
+  "watermelon": "That was the ripe one!"
+ },
+ "moves": [
+  "egg_barrage",
+  "scan_him"
+ ],
+ "twist": "shopping",
+ "special": [
+  "trolley"
+ ],
+ "end_titles": [
+  "Out Of Stock",
+  "Half Price",
+  "Special Offer",
+  "Everything Must Go"
+ ]
+}

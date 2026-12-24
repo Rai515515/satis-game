@@ -1,0 +1,71 @@
+{
+ "id": "scene27",
+ "order": 27,
+ "title": "It's Not Cold",
+ "goof": "\"You won't need a jacket.\" Minus 12.",
+ "room": "room_snow",
+ "theme": {
+  "wall": "cfe6f7",
+  "bits": "9a6238"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "You said it's NOT cold."
+  },
+  {
+   "who": "guy",
+   "text": "It's a dry cold!"
+  },
+  {
+   "who": "girl",
+   "text": "My eyelashes are ICE."
+  }
+ ],
+ "retorts": [
+  "I'm n-n-not shivering.",
+  "It builds character!",
+  "Fresh air! Very fresh!",
+  "Nobody needs all ten toes.",
+  "I g-g-gave you a warm smile.",
+  "Snow is just fluffy rain."
+ ],
+ "her_lines": [
+  "Chill out!",
+  "Ice to see you.",
+  "Let it snow!",
+  "Cool story."
+ ],
+ "event": "I'm wearing two jackets. Yours is lovely.",
+ "props": [
+  "snowball",
+  "shovel",
+  "scarf",
+  "snowman_head",
+  "water_bucket",
+  "blanket"
+ ],
+ "prop_lines": {
+  "snowball": "That's c-c-cheating!",
+  "shovel": "DOINNNG is right!",
+  "scarf": "Oh! Thanks. Wait.",
+  "snowman_head": "Poor Gerald!",
+  "water_bucket": "It'll FREEZE!",
+  "blanket": "Finally! Warmth!"
+ },
+ "moves": [
+  "snowman_him",
+  "avalanche"
+ ],
+ "twist": "ice",
+ "special": [
+  "giant_snowball"
+ ],
+ "end_titles": [
+  "Cold Feet",
+  "Light Flurries",
+  "Winter Is Here",
+  "Ice Queen"
+ ],
+ "shout": "ACHOOOOO!"
+}

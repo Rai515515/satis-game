@@ -1,0 +1,72 @@
+{
+ "id": "scene30",
+ "order": 30,
+ "title": "The Verdict",
+ "goof": "29 crimes. One judge. Her.",
+ "room": "room_court",
+ "theme": {
+  "wall": "e9dcc3",
+  "bits": "8a5230"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "The court will now rise."
+  },
+  {
+   "who": "guy",
+   "text": "I want a lawyer!"
+  },
+  {
+   "who": "girl",
+   "text": "I AM the lawyer. And judge."
+  }
+ ],
+ "retorts": [
+  "Objection! It hurts!",
+  "I plead cute!",
+  "My lawyer is my mum!",
+  "I was young! It was Tuesday!",
+  "The onions were framed!",
+  "Your Honour, she's biased!"
+ ],
+ "her_lines": [
+  "Order!",
+  "Overruled!",
+  "Sustained. By my hand.",
+  "Case number 30!"
+ ],
+ "event": "I'd do it all again. Especially the onions.",
+ "props": [
+  "gavel",
+  "law_book",
+  "evidence_bag",
+  "judge_wig",
+  "giant_phone",
+  "frying_pan"
+ ],
+ "prop_lines": {
+  "gavel": "ORDER! I ordered NOTHING!",
+  "law_book": "Which page?! WHICH PAGE?!",
+  "evidence_bag": "That's not mine! It is mine.",
+  "judge_wig": "I find me... innocent!",
+  "giant_phone": "The k! It haunts me!",
+  "frying_pan": "Appeal! I APPEAL!"
+ },
+ "moves": [
+  "gavel_bash",
+  "evidence_drop"
+ ],
+ "twist": "trial",
+ "special": [
+  "giant_gavel",
+  "bus",
+  "giant_buzzer"
+ ],
+ "end_titles": [
+  "Out On Bail",
+  "Community Service",
+  "Guilty As Charged",
+  "Justice Is Served"
+ ]
+}

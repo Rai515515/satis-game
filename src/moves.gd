@@ -1,4 +1,4 @@
-# The 20 scene-only moves (two buttons per scene). Each is a short act on a clock.
+# The scene-only moves (two buttons per scene). Each is a short act on a clock.
 extends Node3D
 
 const M := preload("res://src/models.gd")
@@ -25,6 +25,47 @@ const LIST := {
 	"cooker_seat": {"name": "COOKER SEAT", "time": 3.0, "color": "c9d3e3"},
 	"armour_rip": {"name": "RIP ARMOUR", "time": 1.5, "color": "c9d3e3"},
 	"lightning_punch": {"name": "THUNDER PUNCH", "time": 1.9, "color": "ffd23f"},
+	# chapters 2 and 3: the code is in more_moves.gd
+	"noodle_slurp": {"name": "SLURP HIM UP", "time": 2.6, "color": "f6d063"},
+	"soup_dunk": {"name": "SOUP DUNK", "time": 2.6, "color": "ffb35c"},
+	"rope_spin": {"name": "JUMP! JUMP!", "time": 2.9, "color": "ff9ecb"},
+	"barbell_drop": {"name": "SPOT HIM", "time": 2.6, "color": "c9d3e3"},
+	"cone_stack": {"name": "CONE HEAD", "time": 1.9, "color": "ffb35c"},
+	"tyre_stack": {"name": "TYRE HIM OUT", "time": 2.6, "color": "c9d3e3"},
+	"sand_bury": {"name": "BURY HIM", "time": 2.9, "color": "f0d08c"},
+	"coconut_rain": {"name": "COCONUT RAIN", "time": 2.2, "color": "9fe8b0"},
+	"stamp_him": {"name": "STAMP HIM", "time": 1.9, "color": "ff8a7a"},
+	"pack_him": {"name": "PACK HIM", "time": 3.0, "color": "ffd23f"},
+	"egg_barrage": {"name": "EGG HIM", "time": 1.9, "color": "f3e3c3"},
+	"scan_him": {"name": "SCAN HIM", "time": 2.3, "color": "ff8a7a"},
+	"hit_six": {"name": "HIT A SIX", "time": 3.2, "color": "9fe8b0"},
+	"bowl_him": {"name": "BOWL HIM", "time": 1.9, "color": "ff8a7a"},
+	"garland_spin": {"name": "GARLAND HIM", "time": 2.5, "color": "ffb35c"},
+	"dhol_beat": {"name": "DHOL HIM", "time": 2.3, "color": "ff9ecb"},
+	"paper_storm": {"name": "PAPER STORM", "time": 2.5, "color": "f2f5f8"},
+	"sticky_notes": {"name": "STICKY HIM", "time": 1.9, "color": "ffe45e"},
+	"ring_the_bell": {"name": "RING THE BELL", "time": 2.8, "color": "ffd23f"},
+	"floss_wrap": {"name": "FLOSS HIM", "time": 2.6, "color": "ffb9dc"},
+	"mummy_wrap": {"name": "MUMMIFY HIM", "time": 2.8, "color": "f2f5f8"},
+	"reflex_test": {"name": "REFLEX TEST", "time": 2.4, "color": "9fe8b0"},
+	"zip_up": {"name": "ZIP HIM UP", "time": 3.0, "color": "9fe8b0"},
+	"bug_zap": {"name": "GET THE BUG", "time": 2.4, "color": "ffdf3d"},
+	"book_sandwich": {"name": "BOOK SANDWICH", "time": 2.3, "color": "9fe8b0"},
+	"shush": {"name": "SHHHHH!", "time": 2.5, "color": "ffb35c"},
+	"paint_him": {"name": "PAINT HIM", "time": 1.9, "color": "ff9ecb"},
+	"screw_in": {"name": "BOLT HIM DOWN", "time": 2.8, "color": "c9d3e3"},
+	"combo_ko": {"name": "COMBO K.O.", "time": 2.3, "color": "ff8a7a"},
+	"lag_him": {"name": "LAG HIM", "time": 2.6, "color": "9fd0ff"},
+	"puppy_pile": {"name": "PUPPY PILE", "time": 2.9, "color": "ffd9a0"},
+	"fetch_him": {"name": "FETCH!", "time": 2.4, "color": "d3ee3a"},
+	"snowman_him": {"name": "SNOWMAN HIM", "time": 2.9, "color": "dff0ff"},
+	"avalanche": {"name": "AVALANCHE", "time": 2.9, "color": "9fd0ff"},
+	"frame_him": {"name": "FRAME HIM", "time": 2.9, "color": "ffd23f"},
+	"action_paint": {"name": "ACTION PAINT", "time": 2.0, "color": "d0b8ff"},
+	"trapdoor": {"name": "TRAPDOOR!", "time": 2.8, "color": "ff8a7a"},
+	"gunge_him": {"name": "GUNGE HIM", "time": 2.6, "color": "9fe86a"},
+	"gavel_bash": {"name": "ORDER! ORDER!", "time": 2.3, "color": "e6b98a"},
+	"evidence_drop": {"name": "SHOW EVIDENCE", "time": 2.9, "color": "9fd0ff"},
 }
 
 var app: Node

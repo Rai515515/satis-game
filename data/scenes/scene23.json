@@ -1,0 +1,71 @@
+{
+ "id": "scene23",
+ "order": 23,
+ "title": "Shhh!",
+ "goof": "Crisps. In the silent zone.",
+ "room": "room_library",
+ "theme": {
+  "wall": "3f6b58",
+  "bits": "9a6438"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "I have an exam tomorrow."
+  },
+  {
+   "who": "guy",
+   "text": "CRUNCH. Sorry. CRUNCH."
+  },
+  {
+   "who": "girl",
+   "text": "One more crunch. I dare you."
+  }
+ ],
+ "retorts": [
+  "They're low-noise crisps.",
+  "I'm reading the packet!",
+  "Is there a loud section?",
+  "I only came for the Wi-Fi.",
+  "Shh! You're hitting loudly.",
+  "This book has no pictures!"
+ ],
+ "her_lines": [
+  "Shh!",
+  "Quiet, please.",
+  "Page. Turned.",
+  "Read my lips."
+ ],
+ "event": "Psst. The ending of that book? She leaves him.",
+ "props": [
+  "thick_book",
+  "globe",
+  "desk_lamp",
+  "hush_sign",
+  "alarm_clock",
+  "glasses_3d"
+ ],
+ "prop_lines": {
+  "thick_book": "I'll wait for the film!",
+  "globe": "I felt Australia!",
+  "desk_lamp": "I just had an idea! Gone.",
+  "hush_sign": "The sign said OW!",
+  "alarm_clock": "SHHH! It's a LIBRARY!",
+  "glasses_3d": "Now I look clever."
+ },
+ "moves": [
+  "book_sandwich",
+  "shush"
+ ],
+ "twist": "quiet",
+ "special": [
+  "bookshelf"
+ ],
+ "end_titles": [
+  "Overdue",
+  "Light Reading",
+  "Bestseller",
+  "Final Chapter"
+ ],
+ "shout": "SHHHHHHHHHH!"
+}

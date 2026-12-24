@@ -65,6 +65,24 @@ func ball(r: float, pos: Vector3, color: Color, scl := Vector3.ONE, rot := Vecto
 	add(m, _xf(pos, rot, scl), color)
 	return self
 
+# A ball with coloured wedges, like a beach ball.
+func wedges(r: float, colors: Array) -> RefCounted:
+	var n := colors.size() * 3
+	for i in n:
+		for j in 10:
+			var quad := []
+			for c in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]:
+				var a: float = c[0] * TAU / n
+				var b: float = c[1] * PI / 10.0
+				quad.append(Vector3(sin(b) * cos(a), cos(b), sin(b) * sin(a)))
+			var base := _v.size()
+			for q in quad:
+				_v.append(q * r)
+				_n.append(q)
+				_c.append(colors[int(i / 3.0)])
+			_i.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
+	return self
+
 func dome(r: float, pos: Vector3, color: Color, scl := Vector3.ONE, rot := Vector3.ZERO) -> RefCounted:
 	var m := SphereMesh.new()
 	m.radius = r

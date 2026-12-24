@@ -1,0 +1,70 @@
+{
+ "id": "scene26",
+ "order": 26,
+ "title": "Who's A Good Boy",
+ "goof": "He lost her dog. He brought a different dog.",
+ "room": "room_dogpark",
+ "theme": {
+  "wall": "b5e4f7",
+  "bits": "f2cf96"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "This isn't Biscuit."
+  },
+  {
+   "who": "guy",
+   "text": "Biscuit got a haircut."
+  },
+  {
+   "who": "girl",
+   "text": "Biscuit was BROWN."
+  }
+ ],
+ "retorts": [
+  "He answers to Biscuit!",
+  "He answers to anything.",
+  "Biscuit 2.0! Upgraded!",
+  "They all have four legs!",
+  "He chose me!",
+  "I traded up!"
+ ],
+ "her_lines": [
+  "Sit!",
+  "Bad boy!",
+  "Fetch!",
+  "Stay DOWN."
+ ],
+ "event": "Fine. I swapped him. For a sandwich.",
+ "props": [
+  "frisbee",
+  "dog_bowl",
+  "squeaky_bone",
+  "tennis_ball",
+  "stress_ball",
+  "smelly_sock"
+ ],
+ "prop_lines": {
+  "frisbee": "I almost caught it! With my face!",
+  "dog_bowl": "Crunchy. Hm. Beefy.",
+  "squeaky_bone": "Squeak! Hey!",
+  "tennis_ball": "I am NOT fetching that.",
+  "stress_ball": "Good throw. Bad target.",
+  "smelly_sock": "Even the dog left!"
+ },
+ "moves": [
+  "puppy_pile",
+  "fetch_him"
+ ],
+ "twist": "fetch",
+ "special": [
+  "big_dog"
+ ],
+ "end_titles": [
+  "Bad Boy",
+  "Needs Training",
+  "Good Boy (Not Him)",
+  "Best In Show"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "scene19",
+ "order": 19,
+ "title": "Reply All",
+ "goof": "He hit Reply All. With feelings.",
+ "room": "room_office",
+ "theme": {
+  "wall": "eef0ea"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Why is everyone laughing?"
+  },
+  {
+   "who": "guy",
+   "text": "I may have hit Reply All."
+  },
+  {
+   "who": "girl",
+   "text": "You called my boss WHAT?"
+  }
+ ],
+ "retorts": [
+  "It had a winky face!",
+  "I can recall it! I can't.",
+  "Per my last scream...",
+  "HR says hi.",
+  "It's trending. Internally.",
+  "Let's circle back! Never!"
+ ],
+ "her_lines": [
+  "Let's touch base.",
+  "As per my fist.",
+  "Meeting adjourned.",
+  "Any other business?"
+ ],
+ "event": "I attached your baby photos. All of them.",
+ "props": [
+  "laptop",
+  "stapler",
+  "coffee_mug",
+  "paper_stack",
+  "keyboard",
+  "chair"
+ ],
+ "prop_lines": {
+  "laptop": "I hadn't saved! I HADN'T SAVED!",
+  "stapler": "That's company property!",
+  "coffee_mug": "Decaf?! MONSTER!",
+  "paper_stack": "In triplicate?!",
+  "keyboard": "My typing speed! Gone!",
+  "chair": "It's ergonomic! OW!"
+ },
+ "moves": [
+  "paper_storm",
+  "sticky_notes"
+ ],
+ "twist": "email",
+ "special": [
+  "rubber_stamp"
+ ],
+ "end_titles": [
+  "Unread",
+  "Marked As Spam",
+  "Urgent",
+  "Promoted To Boss"
+ ]
+}

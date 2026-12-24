@@ -1,0 +1,69 @@
+{
+ "id": "scene18",
+ "order": 18,
+ "title": "She's Next!",
+ "goof": "He told 40 aunties she's looking for a groom.",
+ "room": "room_wedding",
+ "theme": {
+  "wall": "ff9fbf"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Why are they all staring?"
+  },
+  {
+   "who": "guy",
+   "text": "I told them you're single."
+  },
+  {
+   "who": "girl",
+   "text": "I'm. With. YOU."
+  }
+ ],
+ "retorts": [
+  "One has a dentist son!",
+  "It got me extra paneer.",
+  "Auntie number 12 likes you.",
+  "They have a spreadsheet!",
+  "I'm just here for dessert.",
+  "The band knows your name now."
+ ],
+ "her_lines": [
+  "Congratulations!",
+  "Here's my blessing.",
+  "Smile for auntie!",
+  "May you be... flattened."
+ ],
+ "event": "Uncle Raj is printing the cards.",
+ "props": [
+  "flower_garland",
+  "laddu",
+  "dhol",
+  "turban",
+  "cake",
+  "slipper"
+ ],
+ "prop_lines": {
+  "flower_garland": "Wait. Are WE married now?",
+  "laddu": "Mmf. Worth it.",
+  "dhol": "That's not the beat!",
+  "turban": "I do! I mean I DON'T!",
+  "cake": "Save me a corner piece!",
+  "slipper": "Whose shoe was stolen?!"
+ },
+ "moves": [
+  "garland_spin",
+  "dhol_beat"
+ ],
+ "twist": "beat",
+ "special": [
+  "giant_laddu"
+ ],
+ "end_titles": [
+  "Uninvited",
+  "Plus One",
+  "Life Of The Party",
+  "Aunties Approve"
+ ]
+}

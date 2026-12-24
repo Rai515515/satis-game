@@ -45,13 +45,21 @@ func _run() -> void:
 	app = load("res://main.tscn").instantiate()
 	root.add_child(app)
 	await frames(3)
-	check(app.scenes.size() == 10, "expected 10 scenes, got %d" % app.scenes.size())
+	check(app.scenes.size() == 30, "expected 30 scenes, got %d" % app.scenes.size())
 	app.show_menu()
-	await frames(3)
+	for tab in 3:
+		app.ui.screen.find_child("Tab%d" % tab, true, false).pressed.emit()
+		await frames(3)
+		check(app.ui.chapter == tab, "chapter tab %d does nothing" % tab)
+	var only := OS.get_environment("ONLY")       # e.g. ONLY=scene11 to try one level
 	for scene in app.scenes:
 		check(scene.error == "", "scene broken: " + str(scene.error))
-		if scene.error == "":
+		if scene.error == "" and (only == "" or scene.id in only.split(",")):
 			await play(scene)
+	if only != "":
+		print("%d problems" % failures.size())
+		quit(1 if failures.size() else 0)
+		return
 	test_sounds()
 	await test_every_hit()
 	await test_broken()
@@ -174,6 +182,9 @@ func win_twist(scene: Dictionary) -> void:
 	var guy: Node = app.guy
 	await stand()
 	app.twists.start(scene.twist)
+	if int(scene.order) > 10:
+		await win_new_twist(scene)
+		return
 	var id: String = "twist_" + scene.twist
 	var spots := [guy.HEAD, guy.CHEST, guy.KN_L, guy.HA_R, guy.FT_R]
 	var n := 0
@@ -195,6 +206,92 @@ func win_twist(scene: Dictionary) -> void:
 		n += 1
 		var p := on_screen(guy.pos[spot])
 		await drag(p, p, 1, 1)
+	check(id in g.found, scene.id + ": could not win " + id)
+
+func tap(world: Vector3) -> void:
+	var p := on_screen(world)
+	await drag(p, p, 1, 1)
+
+func hit_with(kind: String, dir := Vector2(1, 0)) -> void:
+	var guy: Node = app.guy
+	var p := on_screen(guy.pos[guy.CHEST])
+	match kind:
+		"slap":
+			await drag(p, p, 1, 1)
+		"swipe":
+			await drag(p - dir * 210, p + dir * 210, 0, 5)
+		"punch":
+			await drag(p, p, 40, 1)
+		"throw":
+			await throw_prop(app.props.items[randi() % 6])
+
+# Levels 11 to 30: play each rule the way a person would.
+func win_new_twist(scene: Dictionary) -> void:
+	var g: Node = app.game
+	var guy: Node = app.guy
+	var tw: Node = app.twists
+	var id: String = "twist_" + scene.twist
+	var spots := [guy.HEAD, guy.CHEST, guy.KN_L, guy.HA_R, guy.FT_R]
+	var kinds := ["slap", "throw", "swipe", "punch"]
+	var n := 0
+	var i := 0
+	while i < 2600 and not id in g.found:
+		i += 1
+		g.time_left = 30.0
+		g.bar = clampf(g.bar, 0.0, 65.0)
+		await process_frame
+		n += 1
+		match scene.twist:
+			"sneak", "photo", "dark", "mole", "beat":
+				if tw.on and guy.state == "stand":
+					await tap(guy.pos[spots[n % 5]])
+					await frames(20)
+			"flex":
+				if tw.on:
+					await hit_with("punch")
+			"signs":
+				if tw.on:
+					var w: Vector3 = tw.WAYS[tw.way]
+					await stand()
+					await hit_with("swipe", Vector2(w.x, -w.y))
+			"scanner":
+				if tw.on and guy.state == "stand":
+					await tap(guy.pos[tw.ZONE_SPOTS[tw.zone]])
+					await frames(6)
+			"steps":
+				if guy.state == "stand" and n % 10 == 0:
+					await tap(guy.pos[tw.ZONE_SPOTS[tw.order[tw.stage]]])
+			"shopping":
+				await stand()
+				await hit_with(tw.order[0])
+			"bowl":
+				if tw.kay != null and is_instance_valid(tw.kay):
+					var k := on_screen(tw.kay.global_position)
+					await drag(k, k + Vector2(0, -60), 0, 2)
+			"email":
+				if is_instance_valid(tw.sent):
+					await tap(tw.sent.global_position)
+			"quiet", "quiz":
+				var ok: bool = tw.stage == 0 and (scene.twist == "quiet" or tw.on)
+				if ok and guy.state == "stand" and n % 10 == 0:
+					await tap(guy.pos[spots[int(n / 10.0) % 5]])
+			"fetch":
+				await throw_prop(app.props.items[n % 6])
+			"auction":
+				if tw.stage == 3:
+					await tap(guy.pos[guy.HEAD])
+			"ice":
+				if tw.on:
+					await hit_with("swipe")
+				elif n % 14 == 0:
+					await tap(guy.pos[spots[int(n / 14.0) % 5]])
+			"lives", "fever":
+				if n % 12 == 0:
+					await stand()
+					await tap(guy.pos[spots[int(n / 12.0) % 5]])
+			"trial":
+				await stand()
+				await hit_with(kinds[n % 4])
 	check(id in g.found, scene.id + ": could not win " + id)
 
 # Every Hit Book entry and secret combo must be possible with fingers.
@@ -249,8 +346,8 @@ func test_every_hit() -> void:
 			check(len < guy.lengths[c] * 1.45 + 0.05, "a limb stretched to %.2f of its length" % (len / guy.lengths[c]))
 	var hitbook := load("res://src/hitbook.gd")
 	var all: Array = hitbook.all_hits()
-	check(all.size() == 118, "expected 118 hits, got %d" % all.size())
-	check(app.combos.size() == 27, "expected 27 secret combos")
+	check(all.size() == 278, "expected 278 hits, got %d" % all.size())
+	check(app.combos.size() == 47, "expected 47 secret combos")
 	for c in app.combos:
 		var history: Array = []
 		for step in c.steps:

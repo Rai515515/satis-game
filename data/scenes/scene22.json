@@ -1,0 +1,70 @@
+{
+ "id": "scene22",
+ "order": 22,
+ "title": "I Read A Blog",
+ "goof": "He burnt the tent. Making tea.",
+ "room": "room_camp",
+ "theme": {
+  "wall": "2a3a6e",
+  "bits": "f2a33c"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Where will we sleep?"
+  },
+  {
+   "who": "guy",
+   "text": "Under the stars! Romantic!"
+  },
+  {
+   "who": "girl",
+   "text": "Under the SMOKE."
+  }
+ ],
+ "retorts": [
+  "I'm basically a survivalist.",
+  "The blog had 4 stars.",
+  "Bears are just big dogs.",
+  "I packed one sock. Shared.",
+  "Is that a stick or a snake? Snake.",
+  "Tea's ready, by the way."
+ ],
+ "her_lines": [
+  "Lights out!",
+  "Roasted!",
+  "Survive THIS.",
+  "What was that noise?"
+ ],
+ "event": "I told the bear he could have your bag.",
+ "props": [
+  "torch",
+  "marshmallow",
+  "sleeping_bag",
+  "mosquito_racket",
+  "blanket",
+  "frying_pan"
+ ],
+ "prop_lines": {
+  "torch": "My eyes! The stars! Both!",
+  "marshmallow": "Medium rare, please.",
+  "sleeping_bag": "Is there someone in it?!",
+  "mosquito_racket": "BZZZT is not a word!",
+  "blanket": "Cosy. Wait. Why?",
+  "frying_pan": "Breakfast already?"
+ },
+ "moves": [
+  "zip_up",
+  "bug_zap"
+ ],
+ "twist": "dark",
+ "special": [
+  "bear_hug"
+ ],
+ "end_titles": [
+  "Went Home",
+  "Lost In The Woods",
+  "Happy Camper",
+  "Queen Of The Forest"
+ ]
+}

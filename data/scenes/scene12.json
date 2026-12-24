@@ -1,0 +1,70 @@
+{
+ "id": "scene12",
+ "order": 12,
+ "title": "Do You Even Lift",
+ "goof": "He corrected her form. Badly.",
+ "room": "room_gym",
+ "theme": {
+  "wall": "86a2c9",
+  "bits": "cfe4f5"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "That's my last set."
+  },
+  {
+   "who": "guy",
+   "text": "You're lifting it wrong."
+  },
+  {
+   "who": "girl",
+   "text": "Am I? Come. Demonstrate."
+  }
+ ],
+ "retorts": [
+  "I skip leg day. And arm day.",
+  "It's a rest... decade.",
+  "I'm bulking. Emotionally.",
+  "That was my warm-up fall.",
+  "My six-pack is in the fridge.",
+  "Protein! Someone! Protein!"
+ ],
+ "her_lines": [
+  "One more rep!",
+  "Feel the burn.",
+  "Spot THIS.",
+  "Good form!"
+ ],
+ "event": "Actually, girls should stick to yoga.",
+ "props": [
+  "dumbbell",
+  "kettlebell",
+  "protein_shaker",
+  "skipping_rope",
+  "foam_roller",
+  "wet_towel"
+ ],
+ "prop_lines": {
+  "dumbbell": "That's 2 kilos! TWO!",
+  "kettlebell": "Kettle! BELL!",
+  "protein_shaker": "Mmm. Chocolate defeat.",
+  "skipping_rope": "I skipped THAT class.",
+  "foam_roller": "Ooh. Do my back.",
+  "wet_towel": "Gym towel?! WHOSE?"
+ },
+ "moves": [
+  "rope_spin",
+  "barbell_drop"
+ ],
+ "twist": "flex",
+ "special": [
+  "treadmill"
+ ],
+ "end_titles": [
+  "Warm-Up Only",
+  "Light Cardio",
+  "Personal Trainer",
+  "New Personal Best"
+ ]
+}

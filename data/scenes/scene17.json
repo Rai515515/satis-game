@@ -1,0 +1,70 @@
+{
+ "id": "scene17",
+ "order": 17,
+ "title": "It's Just A Game",
+ "goof": "He said girls can't bat.",
+ "room": "room_cricket",
+ "theme": {
+  "wall": "9ad7f5",
+  "bits": "41506e"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "My turn to bat!"
+  },
+  {
+   "who": "guy",
+   "text": "Aww. Should I bowl slow?"
+  },
+  {
+   "who": "girl",
+   "text": "Bowl. Fast. Please."
+  }
+ ],
+ "retorts": [
+  "No ball! NO BALL!",
+  "I had the sun in my ego.",
+  "I let you hit that.",
+  "My bat was sad.",
+  "Third umpire! MUM!",
+  "It's a team game. I'm the team."
+ ],
+ "her_lines": [
+  "Four!",
+  "That's out!",
+  "Next batsman!",
+  "Nice stumps."
+ ],
+ "event": "You hold the bat like a broom.",
+ "props": [
+  "cricket_bat",
+  "cricket_ball",
+  "stumps",
+  "helmet",
+  "chair",
+  "megaphone"
+ ],
+ "prop_lines": {
+  "cricket_bat": "That's not a cover drive!",
+  "cricket_ball": "Leg before! LEG BEFORE!",
+  "stumps": "Those were load-bearing!",
+  "helmet": "NOW you give me a helmet?",
+  "chair": "Is that... legal?",
+  "megaphone": "I heard the crowd! I HEARD!"
+ },
+ "moves": [
+  "hit_six",
+  "bowl_him"
+ ],
+ "twist": "bowl",
+ "special": [
+  "giant_ball"
+ ],
+ "end_titles": [
+  "Out For A Duck",
+  "Rain Delay",
+  "Player Of The Match",
+  "Hall Of Fame"
+ ]
+}

@@ -137,6 +137,7 @@ class Bubble extends PanelContainer:
 	var text_label: Label
 	var time := 0.0
 	var tail := Vector2.ZERO
+	var fresh := 0
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var s := StyleBoxFlat.new()
@@ -161,10 +162,15 @@ class Bubble extends PanelContainer:
 		text_label.size = Vector2(w, 0)
 		time = seconds
 		visible = true
+		modulate.a = 0.0      # the first frame still has the old size
+		fresh = 2
 	# Sit above a point on screen, staying inside the screen.
 	var below := false      # hangs under the point, so his face and hat stay visible
 	func place(anchor: Vector2, screen: Vector2, under := false) -> void:
 		below = under
+		fresh -= 1
+		if fresh <= 0:
+			modulate.a = 1.0
 		size = get_combined_minimum_size()
 		var at := Vector2(anchor.x - size.x / 2, anchor.y + 30 if under else anchor.y - size.y - 30)
 		at.x = clampf(at.x, 14, maxf(14, screen.x - size.x - 14))

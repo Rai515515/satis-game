@@ -1,0 +1,70 @@
+{
+ "id": "scene15",
+ "order": 15,
+ "title": "Passport?",
+ "goof": "The passports are on the fridge.",
+ "room": "room_airport",
+ "theme": {
+  "wall": "dbe6f1",
+  "bits": "9db4cd"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Passports?"
+  },
+  {
+   "who": "guy",
+   "text": "Safe! On the fridge."
+  },
+  {
+   "who": "girl",
+   "text": "We are at the AIRPORT."
+  }
+ ],
+ "retorts": [
+  "I packed six chargers, though!",
+  "We can post ourselves.",
+  "Technically I'm priceless cargo.",
+  "The fridge is very secure.",
+  "Is a gym card a visa?",
+  "I'll wait here. Forever."
+ ],
+ "her_lines": [
+  "Final call!",
+  "Boarding group: pain.",
+  "Anything to declare?",
+  "Excess baggage!"
+ ],
+ "event": "I packed the iron. Fully plugged in.",
+ "props": [
+  "suitcase",
+  "neck_pillow",
+  "passport",
+  "metal_tray",
+  "pillow",
+  "alarm_clock"
+ ],
+ "prop_lines": {
+  "suitcase": "What did you PACK?!",
+  "neck_pillow": "Ooh. Business class.",
+  "passport": "You HAD it?!",
+  "metal_tray": "I took my belt off already!",
+  "pillow": "Is the flight long?",
+  "alarm_clock": "It's not ticking! IT'S NOT TICKING!"
+ },
+ "moves": [
+  "stamp_him",
+  "pack_him"
+ ],
+ "twist": "scanner",
+ "special": [
+  "plane"
+ ],
+ "end_titles": [
+  "Flight Missed",
+  "Standby",
+  "Now Boarding",
+  "First Class Revenge"
+ ]
+}

@@ -13,6 +13,27 @@ const LIST := {
 	"bed_launch": {"name": "WAKE UP!", "time": 3.4},
 	"washing_machine": {"name": "SPIN CYCLE!", "time": 3.8},
 	"ladle": {"name": "LADLE LAUNCH!", "time": 3.4},
+	# chapters 2 and 3: the code is in more_specials.gd
+	"chandelier": {"name": "MOOD LIGHTING!", "time": 3.4},
+	"treadmill": {"name": "SPEED: 9000!", "time": 3.8},
+	"bus": {"name": "WRONG BUS!", "time": 3.4},
+	"big_wave": {"name": "SURF'S UP!", "time": 3.8},
+	"plane": {"name": "NOW BOARDING!", "time": 3.8},
+	"trolley": {"name": "TROLLEY DASH!", "time": 3.6},
+	"giant_ball": {"name": "THE YORKER!", "time": 3.6},
+	"giant_laddu": {"name": "LADDU ROLL!", "time": 3.6},
+	"rubber_stamp": {"name": "REJECTED!", "time": 3.4},
+	"cannon": {"name": "HUMAN CANNONBALL!", "time": 4.0},
+	"syringe": {"name": "BIG VITAMIN!", "time": 3.6},
+	"bear_hug": {"name": "BEAR HUG!", "time": 3.8},
+	"bookshelf": {"name": "OVERDUE!", "time": 3.4},
+	"wrecking_ball": {"name": "RENOVATION!", "time": 3.6},
+	"claw": {"name": "GRAB A PRIZE!", "time": 4.0},
+	"big_dog": {"name": "WHO'S A BIG BOY?", "time": 3.8},
+	"giant_snowball": {"name": "SNOW ROLL!", "time": 3.6},
+	"paint_flood": {"name": "THE PURPLE PERIOD!", "time": 3.6},
+	"giant_buzzer": {"name": "TIME'S UP!", "time": 3.4},
+	"giant_gavel": {"name": "CASE CLOSED!", "time": 3.6},
 }
 
 var guy: Node3D

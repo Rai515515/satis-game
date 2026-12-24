@@ -1,0 +1,69 @@
+{
+ "id": "scene21",
+ "order": 21,
+ "title": "Man Flu",
+ "goof": "37.1 degrees. He's writing his will.",
+ "room": "room_clinic",
+ "theme": {
+  "wall": "dff5ee"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "You sneezed. Once."
+  },
+  {
+   "who": "guy",
+   "text": "Tell mother... I was brave."
+  },
+  {
+   "who": "girl",
+   "text": "You're getting the bill."
+  }
+ ],
+ "retorts": [
+  "I see a light! It's a lamp.",
+  "Leave my PlayStation to no one.",
+  "Is this heaven? It smells of soap.",
+  "I can't feel my snacks.",
+  "Doctor, will I ever nap again?",
+  "Cough. See? COUGH."
+ ],
+ "her_lines": [
+  "This won't hurt. Me.",
+  "Say aaaah!",
+  "Take two of these.",
+  "Next patient!"
+ ],
+ "event": "I need soup. And a bell. To ring.",
+ "props": [
+  "thermometer",
+  "stethoscope",
+  "pill_bottle",
+  "hot_water_bag",
+  "face_mask",
+  "pillow"
+ ],
+ "prop_lines": {
+  "thermometer": "Is it high? Tell me it's high.",
+  "stethoscope": "Is it still beating?!",
+  "pill_bottle": "Orange flavour!",
+  "hot_water_bag": "Ooh, warm. OW, warm!",
+  "face_mask": "Is this the cure?",
+  "pillow": "Finally. Proper care."
+ },
+ "moves": [
+  "mummy_wrap",
+  "reflex_test"
+ ],
+ "twist": "fever",
+ "special": [
+  "syringe"
+ ],
+ "end_titles": [
+  "Undiagnosed",
+  "Mild Case",
+  "Under Observation",
+  "Miracle Cure"
+ ]
+}

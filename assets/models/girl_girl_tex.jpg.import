@@ -20,7 +20,7 @@ dest_files=["res://.godot/imported/girl_girl_tex.jpg-fc8701b3e1c7c62320b1ed17d1d
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.86
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

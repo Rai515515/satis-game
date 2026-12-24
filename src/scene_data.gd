@@ -41,7 +41,7 @@ static func load_one(path: String) -> Dictionary:
 static func check(s) -> String:
 	if not s is Dictionary:
 		return "the file must be one { ... } block"
-	for key in ["id", "title", "goof", "room", "wall", "twist", "event"]:
+	for key in ["id", "title", "goof", "room", "twist", "event"]:
 		if not s.get(key) is String:
 			return "needs text for \"%s\"" % key
 	for key in ["order"]:
@@ -64,7 +64,7 @@ static func check(s) -> String:
 			return "unknown move \"%s\"" % str(m)
 	if not Twists.LIST.has(s.twist):
 		return "unknown twist \"%s\"" % s.twist
-	for model in [s.room, s.wall]:
+	for model in [s.room, s.get("wall", s.room)]:
 		if not M.exists(model):
 			return "no model called \"%s\"" % model
 	if not s.get("prop_lines") is Dictionary:

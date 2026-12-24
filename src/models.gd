@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Kit := preload("res://src/mesh_kit.gd")
+const Extra := preload("res://src/extra_models.gd")
 const DIR := "res://assets/models/"
 
 const DARK := Color("33202a")
@@ -11,13 +12,15 @@ static var _lines := {}
 static var _shadow_mat: StandardMaterial3D
 
 static func exists(model_name: String) -> bool:
-	return ResourceLoader.exists(DIR + model_name + ".glb")
+	return ResourceLoader.exists(DIR + model_name + ".glb") or Extra.has(model_name)
 
 static func make(model_name: String) -> Node3D:
-	if exists(model_name):
+	if ResourceLoader.exists(DIR + model_name + ".glb"):
 		var res = load(DIR + model_name + ".glb")
 		if res is PackedScene:
 			return res.instantiate()
+	if Extra.has(model_name):
+		return Extra.build(model_name)
 	var root := Node3D.new()
 	root.name = model_name
 	var k := Kit.new()

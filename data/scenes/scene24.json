@@ -1,0 +1,69 @@
+{
+ "id": "scene24",
+ "order": 24,
+ "title": "No Manual Needed",
+ "goof": "He built a wardrobe. It's a chair now.",
+ "room": "room_flatpack",
+ "theme": {
+  "wall": "f4ead8"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "Where did the doors go?"
+  },
+  {
+   "who": "guy",
+   "text": "They were optional."
+  },
+  {
+   "who": "girl",
+   "text": "There are 14 screws left."
+  }
+ ],
+ "retorts": [
+  "It's modern! It leans!",
+  "Extra screws are a bonus.",
+  "I AM the manual.",
+  "Don't sit on it. Or near it.",
+  "The spirit level lied.",
+  "It's load-bearing... tape."
+ ],
+ "her_lines": [
+  "Step one!",
+  "Some assembly required.",
+  "Tighten THAT.",
+  "Righty tighty!"
+ ],
+ "event": "I also fixed the tap. Hear that? Ocean.",
+ "props": [
+  "toolbox",
+  "spanner",
+  "paint_roller",
+  "instruction_sheet",
+  "chair",
+  "cushion"
+ ],
+ "prop_lines": {
+  "toolbox": "All the tools! ALL of them!",
+  "spanner": "That's a 12, I need a 10!",
+  "paint_roller": "Is that... eggshell?",
+  "instruction_sheet": "So THAT'S step one.",
+  "chair": "My wardrobe!",
+  "cushion": "Finally, something soft."
+ },
+ "moves": [
+  "paint_him",
+  "screw_in"
+ ],
+ "twist": "steps",
+ "special": [
+  "wrecking_ball"
+ ],
+ "end_titles": [
+  "Missing Parts",
+  "Slightly Wobbly",
+  "Fully Assembled",
+  "Master Builder"
+ ]
+}

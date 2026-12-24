@@ -96,11 +96,36 @@ func show_start() -> void:
 	tw.tween_property(go, "modulate:a", 1.0, 0.6)
 
 # ---------- scene select ----------
+const CHAPTERS := [["AT HOME", "ffb35c"], ["OUT AND ABOUT", "7fd0ff"], ["NO MERCY", "ff8ab5"]]
+var chapter := -1
+
 func show_menu(scenes: Array) -> void:
+	if chapter < 0:          # open where she left off
+		chapter = 0
+		for sc in scenes:
+			if int(app.save.data.stars.get(sc.id, 0)) > 0:
+				chapter = clampi(int(sc.order - 1) / 10, 0, 2)
 	var s := _fresh()
 	_shade(s, 0.55)
 	var v := _column(s, 40, 36, 20)
 	v.add_child(W.label("PICK A CRIME", 62, Color("ff4f79"), 18, W.INK))
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 12)
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(tabs)
+	for c in 3:
+		var got := 0
+		for sc in scenes:
+			if clampi(int(sc.order - 1) / 10, 0, 2) == c:
+				got += int(app.save.data.stars.get(sc.id, 0))
+		var tab := W.button("%s\n%d / 30" % [CHAPTERS[c][0], got], Color(CHAPTERS[c][1]) if c == chapter else Color("e9dccb"), 23)
+		tab.name = "Tab%d" % c
+		tab.custom_minimum_size = Vector2(212, 92)
+		tab.pressed.connect(func():
+			chapter = c
+			app.sfx.play("paper")
+			show_menu(scenes))
+		tabs.add_child(tab)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -111,21 +136,24 @@ func show_menu(scenes: Array) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 20)
-	grid.add_theme_constant_override("v_separation", 22)
+	grid.add_theme_constant_override("v_separation", 16)
 	holder.add_child(grid)
 	var colors := [Color("ffd23f"), Color("ff9ecb"), Color("9fe8b0"), Color("9fd0ff"), Color("d0b8ff")]
 	var i := 0
 	for scene in scenes:
+		if clampi(int(scene.order - 1) / 10, 0, 2) != chapter:
+			continue
 		var broken: bool = scene.error != ""
 		var b := W.button("", Color("ffb0a0") if broken else colors[i % colors.size()])
-		b.custom_minimum_size = Vector2(320, 150)
+		b.custom_minimum_size = Vector2(320, 132)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		var inner := VBoxContainer.new()
 		inner.set_anchors_preset(Control.PRESET_FULL_RECT)
 		inner.alignment = BoxContainer.ALIGNMENT_CENTER
 		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(inner)
-		var name := W.label(("Broken: " if broken else "%d. " % int(scene.order)) + str(scene.title), 34)
+		var name := W.label(("Broken: " if broken else "%d. " % int(scene.order)) + str(scene.title), 34 if str(scene.title).length() < 14 else 28)
+		name.add_theme_constant_override("line_spacing", -4)
 		name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name.custom_minimum_size.x = 290
 		inner.add_child(name)

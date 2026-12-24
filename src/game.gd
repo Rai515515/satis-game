@@ -13,6 +13,21 @@ const SIDE_AT := Vector3(-0.35, 1.42, 0)
 const WIDE_POS := Vector3(-0.1, 1.95, 4.5)
 const WIDE_AT := Vector3(-0.15, 1.45, -0.2)
 
+# how each thing sits on him: part, turn, place, size
+const WEAR := {
+	"spaghetti": ["head", Vector3(PI, 0, 0.1), Vector3(0, 0.78, 0.02), 2.3],
+	"traffic_cone": ["head", Vector3(-0.08, 0, 0.16), Vector3(0.03, 0.98, 0), 1.7],
+	"neck_pillow": ["chest", Vector3(-1.45, 0, 0), Vector3(0, 0.25, 0.04), 1.5],
+	"shopping_basket": ["head", Vector3(PI, 0, 0.12), Vector3(0, 0.7, 0), 1.9],
+	"helmet": ["head", Vector3(-0.05, 0, 0.05), Vector3(0, 0.4, 0.0), 2.45],
+	"flower_garland": ["chest", Vector3(-0.25, 0, 0), Vector3(0, 0.08, 0.16), 1.25],
+	"turban": ["head", Vector3(-0.08, 0, 0.08), Vector3(0, 0.68, 0.0), 2.4],
+	"candy_floss": ["head", Vector3(PI, 0, 0.2), Vector3(0.05, 0.82, 0), 2.0],
+	"headset": ["head", Vector3.ZERO, Vector3(0, 0.36, 0.0), 2.35],
+	"scarf": ["chest", Vector3(0.0, 0, 0), Vector3(0, 0.13, 0.04), 1.6],
+	"judge_wig": ["head", Vector3(-0.08, 0, 0.04), Vector3(0, 0.46, -0.02), 2.45],
+}
+
 var app: Node                    # main.gd: world, ui, save
 var data: Dictionary
 var state := "idle"              # intro, fight, special, end
@@ -649,6 +664,10 @@ func _wear(kind: String) -> void:
 		"glasses_3d":
 			xf = Transform3D(Basis.from_euler(Vector3(0, 0, 0.12)), Vector3(0, 0.34, 0.24))
 			scl = 3.1
+	if WEAR.has(kind):
+		var w: Array = WEAR[kind]      # part, turn, place, size
+		g.wear("hat" if w[0] == "head" else "neck", _model(kind, w[3]), w[0], Transform3D(Basis.from_euler(w[1]), w[2]))
+		return
 	g.wear("hat", _model(kind, scl), "head", xf)
 
 # A scene button's big moment.

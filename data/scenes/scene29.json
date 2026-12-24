@@ -1,0 +1,70 @@
+{
+ "id": "scene29",
+ "order": 29,
+ "title": "Know Your Girlfriend",
+ "goof": "Her birthday? \"Summer.\"",
+ "room": "room_quiz",
+ "theme": {
+  "wall": "321f8c",
+  "bits": "4a7dff"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "When's my birthday?"
+  },
+  {
+   "who": "guy",
+   "text": "Easy! ...Summer!"
+  },
+  {
+   "who": "girl",
+   "text": "It was LAST WEEK."
+  }
+ ],
+ "retorts": [
+  "Can I phone a friend?",
+  "Final answer! No! Wait!",
+  "I knew that! After you said it.",
+  "Is there a bonus round?",
+  "I'd like to use a lifeline!",
+  "Ask me about ME!"
+ ],
+ "her_lines": [
+  "WRONG!",
+  "Survey says: OW.",
+  "No more lifelines.",
+  "Zero points!"
+ ],
+ "event": "Your middle name? ...Is there one?",
+ "props": [
+  "buzzer",
+  "big_cheque",
+  "trophy",
+  "cue_cards",
+  "remote",
+  "clapperboard"
+ ],
+ "prop_lines": {
+  "buzzer": "I didn't press anything!",
+  "big_cheque": "I won! Zero! ZERO?",
+  "trophy": "Is it real gold? Yes. OW.",
+  "cue_cards": "The answers were RIGHT THERE!",
+  "remote": "Change the channel!",
+  "clapperboard": "Can we take two?"
+ },
+ "moves": [
+  "trapdoor",
+  "gunge_him"
+ ],
+ "twist": "quiz",
+ "special": [
+  "giant_buzzer"
+ ],
+ "end_titles": [
+  "Zero Points",
+  "Consolation Prize",
+  "Star Prize",
+  "Grand Champion"
+ ]
+}

@@ -69,6 +69,7 @@ var shake := 0.0           # rings like a bell
 var captured := false
 var capture_xf := Transform3D.IDENTITY
 var look := Vector3(0, 1.6, 3.0)
+var walk := Vector3.ZERO    # where his feet want to be, next to his usual spot
 var talking := 0.0
 var skeleton: Skeleton3D
 var mesh: MeshInstance3D
@@ -324,6 +325,7 @@ func reset() -> void:
 	overlay_time = 0.0
 	overlay.albedo_color = stain
 	pose = "idle"
+	walk = Vector3.ZERO
 	act = ""
 	talking = 0.0
 	for i in pos.size():
@@ -418,6 +420,9 @@ func _goals() -> void:
 	if act != "":
 		var k := 1.0 - act_time / act_len
 		_pose(act, t, k)
+	if walk != Vector3.ZERO:
+		for i in goal.size():
+			goal[i] += walk
 
 func _pose(n: String, t: float, k: float) -> void:
 	match n:
@@ -519,6 +524,21 @@ func _pose(n: String, t: float, k: float) -> void:
 		"blown":       # leaning into a storm
 			_lean(Vector3(0, 0, -0.35), 0.5, 0.0, 0.05)
 			_arms(Vector3(0.36, 1.35, 0.1), Vector3(0.4, 1.5, -0.12))
+		"flex":        # both arms up, very proud
+			_arms(Vector3(0.52, 1.36, 0.02), Vector3(0.44, 1.66 + absf(sin(t * 6.0)) * 0.03, 0.06))
+			_lean(Vector3(0, 0.02, 0.03), 0.12, sin(t * 3.0) * 0.06)
+		"tiptoe":      # cartoon sneaking
+			var s := sin(t * 11.0)
+			_lean(Vector3(0.05, 0, 0), -0.18, 0.12, 0.05)
+			_arms(Vector3(0.34, 1.16, 0.18), Vector3(0.2, 1.3, 0.34))
+			goal[KN_L] += Vector3(0, maxf(0.0, s) * 0.16, maxf(0.0, s) * 0.16)
+			goal[FT_L].y += maxf(0.0, s) * 0.24
+			goal[KN_R] += Vector3(0, maxf(0.0, -s) * 0.16, maxf(0.0, -s) * 0.16)
+			goal[FT_R].y += maxf(0.0, -s) * 0.24
+		"point":       # one arm straight out: "it's that way"
+			goal[EL_R] = Vector3(0.52, 1.36, 0.08)
+			goal[HA_R] = Vector3(0.8, 1.4, 0.12)
+			_lean(Vector3(0.02, 0, 0), 0.05, 0.06)
 		"throw":
 			var a := sin(k * PI)
 			goal[EL_R] = Vector3(0.42, 1.48, -0.1 + 0.3 * k)

@@ -20,7 +20,7 @@ dest_files=["res://.godot/imported/slipper_slipper_tex.jpg-a713ce07e1abd373e1c69
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.86
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

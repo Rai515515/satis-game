@@ -1,0 +1,70 @@
+{
+ "id": "scene25",
+ "order": 25,
+ "title": "Last Game",
+ "goof": "\"Last game.\" That was 6 hours ago.",
+ "room": "room_gaming",
+ "theme": {
+  "wall": "372a64",
+  "bits": "4a3a86"
+ },
+ "intro": [
+  {
+   "who": "girl",
+   "text": "You said last game."
+  },
+  {
+   "who": "guy",
+   "text": "It IS the last. Of today."
+  },
+  {
+   "who": "girl",
+   "text": "It's TOMORROW."
+  }
+ ],
+ "retorts": [
+  "I can't pause! It's online!",
+  "AFK! A-F-OW!",
+  "That's a bug! Report it!",
+  "My ping! MY PING!",
+  "Lag! That was LAG!",
+  "One more! For the team!"
+ ],
+ "her_lines": [
+  "Press F.",
+  "Critical hit!",
+  "Rage quit THIS.",
+  "Player two wins."
+ ],
+ "event": "I gave my squad your birthday slot.",
+ "props": [
+  "controller",
+  "headset",
+  "energy_can",
+  "gaming_mouse",
+  "keyboard",
+  "pizza_box"
+ ],
+ "prop_lines": {
+  "controller": "X! X! PRESS X!",
+  "headset": "My squad heard that!",
+  "energy_can": "I can hear colours!",
+  "gaming_mouse": "16,000 dots of pain!",
+  "keyboard": "Not the RGB one!",
+  "pizza_box": "Health pack! Oh. Empty."
+ },
+ "moves": [
+  "combo_ko",
+  "lag_him"
+ ],
+ "twist": "lives",
+ "special": [
+  "claw"
+ ],
+ "end_titles": [
+  "Noob",
+  "Level Up",
+  "Final Boss",
+  "Flawless Victory"
+ ]
+}
